@@ -7,7 +7,15 @@ import JouluGarland from '../components/JouluGarland.astro';
 import CookieConsent from '../components/CookieConsent.astro';
 import { ViewTransitions } from 'astro:transitions';
 
-const { title = 'Matkatoimisto Saimaan Liikenne OY', description = 'Unohtumattomat kesälomat Saimaalla' } = Astro.props;
+const { 
+  title = 'Matkatoimisto Saimaan Liikenne OY', 
+  description = 'Unohtumattomat lomat Saimaalla – Imatra, Lappeenranta ja Etelä-Karjala',
+  image = '/images/hero/finland-hero.jpg'
+} = Astro.props;
+
+// Формируем полный абсолютный URL картинки для мессенджеров и соцсетей
+const siteUrl = Astro.site ? Astro.site.origin : 'https://saimaanliikenne.fi';
+const ogImageUrl = image.startsWith('http') ? image : `${siteUrl}${image}`;
 ---
 
 <!doctype html>
@@ -23,22 +31,33 @@ const { title = 'Matkatoimisto Saimaan Liikenne OY', description = 'Unohtumattom
     <link rel="shortcut icon" type="image/png" href="/images/favicon/favicon.png" />
     <link rel="apple-touch-icon" href="/images/favicon/favicon.png" />
 
-    <!-- Open Graph -->
+    <!-- Open Graph (Facebook, WhatsApp, Telegram, LinkedIn) -->
+    <meta property="og:site_name" content="Matkatoimisto Saimaan Liikenne OY" />
+    <meta property="og:locale" content="fi_FI" />
     <meta property="og:title" content={title} />
     <meta property="og:description" content={description} />
     <meta property="og:type" content="website" />
     <meta property="og:url" content={Astro.url.href} />
+    <meta property="og:image" content={ogImageUrl} />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+
+    <!-- Twitter / X Large Card -->
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content={title} />
+    <meta name="twitter:description" content={description} />
+    <meta name="twitter:image" content={ogImageUrl} />
 
     <!-- Fonts -->
-    <link rel="preconnect" href="https://fonts.googleapis.com" />
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Playfair+Display:wght@500;600;700&display=swap" rel="stylesheet" />
+    <link rel="preconnect" href="https://googleapis.com" />
+    <link rel="preconnect" href="https://gstatic.com" crossorigin />
+    <link href="https://googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Playfair+Display:wght@500;600;700&display=swap" rel="stylesheet" />
 
     <ViewTransitions fallback="animate" />
   </head>
 
   <body>
-    <!-- Рождественская гирлянда (активна с 18 по 27 декабря) -->
+    <!-- Рождественская гирлянда со снежинками -->
     <JouluGarland />
 
     <!-- Навигация -->
