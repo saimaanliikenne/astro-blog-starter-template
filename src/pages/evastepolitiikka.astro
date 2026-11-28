@@ -8,7 +8,6 @@ import PageLayout from '../layouts/PageLayout.astro';
   
   <!-- Hero -->
   <div class="hero">
-    <div class="hero-overlay"></div>
     <div class="hero-content">
       <h1>Evästepolitiikka</h1>
       <p class="lead">Matkatoimisto Saimaan Liikenne OY</p>
@@ -19,7 +18,7 @@ import PageLayout from '../layouts/PageLayout.astro';
     <div class="container">
       <div class="cookie-box">
 
-        <p class="last-updated">Viimeksi päivitetty: 29.5.2026</p>
+        <p class="last-updated">Viimeksi päivitetty: 28.11.2026</p>
 
         <h2>Mitä evästeet ovat?</h2>
         <p>
@@ -32,52 +31,50 @@ import PageLayout from '../layouts/PageLayout.astro';
         <div class="cookie-category">
           <h3>Toiminnalliset evästeet (välttämättömät)</h3>
           <p>
-            Näitä evästeitä tarvitaan sivuston perustoimintoihin, kuten navigointiin, lomakkeiden toimivuuteen ja kielivalintojen muistamiseen.
+            Näitä evästeitä tarvitaan sivuston perustoimintoihin, kuten navigointiin, lomakkeiden toimivuuteen sekä evästevalintojesi tallentamiseen.
           </p>
-          <p><strong>Ne eivät voi olla pois päältä.</strong></p>
+          <p><strong>Ne ovat aina käytössä, sillä sivusto ei toimi kunnolla ilman niitä.</strong></p>
         </div>
 
         <div class="cookie-category">
-          <h3>Analytiikkaevästeet</h3>
+          <h3>Analytiikkaevästeet (Google Analytics)</h3>
           <p>
-            Käytämme Google Analyticsia ymmärtääksemme, miten kävijät käyttävät sivustoamme. 
-            Tiedot ovat anonyymeja ja auttavat meitä kehittämään sivustoa.
+            Käytämme Google Analyticsia (GA4) vain, jos olet antanut siihen nimenomaisen suostumuksesi. 
+            Analytiikan avulla ymmärrämme anonyymisti, miten kävijät käyttävät sivustoamme ja voimme kehittää palveluitamme.
           </p>
         </div>
 
-        <div class="cookie-category">
-          <h3>Markkinointi- ja seurantaevästeet</h3>
-          <p>
-            Näitä evästeitä käytetään vain, jos olet antanut suostumuksesi. 
-            Ne auttavat kohdentamaan mainontaa ja mittaamaan kampanjoiden tehokkuutta.
-          </p>
-        </div>
-
-        <h2>Miten voit hallita evästeitä?</h2>
+        <h2>Miten voit hallita tai peruuttaa suostumuksesi?</h2>
         <p>
-          Voit hallita ja estää evästeiden käyttöä selaimen asetuksista. 
-          Useimmissa selaimissa voit:
+          Voit muuttaa evästevalintojasi tai peruuttaa antamasi suostumuksen milloin tahansa alla olevasta painikkeesta tai sivuston alalaidan <em>Evästeasetukset</em>-linkistä.
+        </p>
+
+        <div class="consent-notice">
+          <p>Haluatko muuttaa evästeasetuksiasi tai peruuttaa analytiikkasuostumuksen?</p>
+          <button type="button" id="page-open-cookie-settings" class="btn-settings">
+            Avaa evästeasetukset
+          </button>
+        </div>
+
+        <p>
+          Lisäksi voit hallita ja estää evästeiden käyttöä selaimesi asetuksista:
         </p>
         <ul>
           <li>Estää kaikki evästeet</li>
-          <li>Poistaa evästeet manuaalisesti</li>
+          <li>Poistaa tallennetut evästeet manuaalisesti</li>
           <li>Sallia vain tietyt evästeet</li>
         </ul>
         <p>
-          Huomaathan, että evästeiden estäminen voi vaikuttaa sivuston toimivuuteen (esimerkiksi lomakkeen lähettäminen tai kielivalinta).
+          Huomaathan, että välttämättömien evästeiden estäminen selaimessa voi vaikuttaa sivuston toimivuuteen.
         </p>
 
         <h2>Yhteystiedot evästeisiin liittyen</h2>
         <p>
-          Jos sinulla on kysyttävää evästeiden käytöstä, voit ottaa yhteyttä:<br>
-          <strong>Sähköposti:</strong> <a href="mailto:info@saimaanliikenne.fi">info@saimaanliikenne.fi</a>
+          Jos sinulla on kysyttävää evästeiden käytöstä tai tietosuojasta, voit ottaa yhteyttä:<br />
+          <strong>Matkatoimisto Saimaan Liikenne OY</strong><br />
+          <strong>Sähköposti:</strong> <a href="mailto:info@saimaanliikenne.fi">info@saimaanliikenne.fi</a><br />
+          <strong>Osoite:</strong> Kauppakatu 40 B 27, 53100 Lappeenranta
         </p>
-
-        <div class="consent-notice">
-          <p>
-            Jatkamalla sivuston käyttöä hyväksyt evästeiden käytön tämän evästepolitiikan mukaisesti.
-          </p>
-        </div>
 
       </div>
     </div>
@@ -85,79 +82,150 @@ import PageLayout from '../layouts/PageLayout.astro';
 
 </PageLayout>
 
+<script>
+  function initPolicyCookieButton() {
+    const btn = document.getElementById('page-open-cookie-settings');
+    const banner = document.getElementById('cookie-consent');
+
+    if (btn && banner) {
+      btn.onclick = () => {
+        banner.style.display = 'block';
+      };
+    }
+  }
+
+  initPolicyCookieButton();
+  document.addEventListener('astro:page-load', initPolicyCookieButton);
+</script>
+
 <style>
   .hero {
-    height: 65vh;
-    min-height: 500px;
-    background: linear-gradient(rgba(0,80,90,0.75), rgba(0,50,70,0.85)), 
-                url('https://images.unsplash.com/photo-1506905925346-21bda4d32df4?auto=format&fit=crop&q=80') center/cover;
+    height: 55vh;
+    min-height: 400px;
+    background: linear-gradient(rgba(0, 80, 90, 0.72), rgba(0, 50, 70, 0.85)), 
+                url('/images/hero/finland-hero.jpg') center/cover no-repeat;
     display: flex;
     align-items: center;
     justify-content: center;
     color: white;
     text-align: center;
+    padding: 0 1.5rem;
+  }
+
+  .hero h1 {
+    font-size: clamp(2.4rem, 6vw, 4rem);
+    margin-bottom: 0.5rem;
+  }
+
+  .hero .lead {
+    font-size: 1.25rem;
+    opacity: 0.95;
   }
 
   .cookie-section {
-    padding: 5rem 0 6rem;
-    background: #f8f9f7;
+    padding: 4.5rem 1.5rem 6rem;
+    background: #E6E6FA;
+  }
+
+  .container {
+    max-width: 1100px;
+    margin: 0 auto;
   }
 
   .cookie-box {
     max-width: 900px;
     margin: 0 auto;
     background: white;
-    padding: 4rem 3.5rem;
+    padding: 3.5rem 3.5rem;
     border-radius: 24px;
-    box-shadow: 0 15px 50px rgba(0,0,0,0.1);
+    box-shadow: 0 15px 50px rgba(0, 0, 0, 0.08);
     line-height: 1.75;
   }
 
   h2 {
-    color: #006666;
-    margin-top: 3rem;
-    margin-bottom: 1.2rem;
-    font-size: 1.9rem;
+    color: #2a6b5f;
+    margin-top: 2.5rem;
+    margin-bottom: 1rem;
+    font-size: 1.85rem;
   }
 
   h3 {
-    color: #008080;
-    margin-top: 2.2rem;
-    margin-bottom: 1rem;
+    color: #1e3a5f;
+    margin-top: 0;
+    margin-bottom: 0.8rem;
+    font-size: 1.35rem;
   }
 
   .cookie-category {
-    margin: 2.5rem 0;
-    padding: 1.5rem;
-    background: #f8f9f7;
-    border-radius: 16px;
+    margin: 1.8rem 0;
+    padding: 1.6rem;
+    background: #f4f8f8;
+    border-left: 4px solid #30d5c8;
+    border-radius: 14px;
   }
 
   ul {
     padding-left: 1.5rem;
-    margin: 1rem 0;
+    margin: 1rem 0 1.5rem;
+  }
+
+  li {
+    margin-bottom: 0.4rem;
+  }
+
+  .cookie-box a {
+    color: #2a6b5f;
+    font-weight: 500;
   }
 
   .last-updated {
     text-align: right;
-    color: #888;
-    font-size: 0.95rem;
-    margin-bottom: 2.5rem;
+    color: #64748b;
+    font-size: 0.92rem;
+    margin-bottom: 1.5rem;
   }
 
   .consent-notice {
-    margin-top: 4rem;
-    padding: 2rem;
-    background: #e0f7f7;
+    margin: 2rem 0;
+    padding: 1.8rem;
+    background: #e6f7f6;
     border-radius: 16px;
     text-align: center;
     font-size: 1.05rem;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 1rem;
+  }
+
+  .btn-settings {
+    background: #2a6b5f;
+    color: white;
+    border: none;
+    padding: 0.8rem 1.8rem;
+    border-radius: 50px;
+    font-size: 1rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.3s ease;
+  }
+
+  .btn-settings:hover {
+    background: #1e3a5f;
+    transform: translateY(-2px);
   }
 
   @media (max-width: 768px) {
+    .cookie-section {
+      padding: 3rem 1rem 4rem;
+    }
+
     .cookie-box {
-      padding: 2.8rem 1.8rem;
-      margin: 0 1rem;
+      padding: 2.2rem 1.5rem;
+    }
+
+    h2 {
+      font-size: 1.55rem;
     }
   }
 </style>
