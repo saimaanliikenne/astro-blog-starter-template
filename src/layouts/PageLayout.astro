@@ -47,10 +47,10 @@ const ogImageUrl = image.startsWith('http') ? image : `${siteUrl}${image}`;
     <meta name="twitter:description" content={description} />
     <meta name="twitter:image" content={ogImageUrl} />
 
-    <!-- Fonts -->
+    <!-- Fonts (добавлен Montserrat для логотипа в футере) -->
     <link rel="preconnect" href="https://googleapis.com" />
     <link rel="preconnect" href="https://gstatic.com" crossorigin />
-    <link href="https://googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Playfair+Display:wght@500;600;700&display=swap" rel="stylesheet" />
+    <link href="https://googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Montserrat:wght@500;600;700&family=Playfair+Display:wght@500;600;700&display=swap" rel="stylesheet" />
 
     <ViewTransitions fallback="animate" />
   </head>
@@ -156,8 +156,13 @@ const ogImageUrl = image.startsWith('http') ? image : `${siteUrl}${image}`;
         gap: 3rem;
       }
 
+      /* Шрифт в стиле логотипа */
       .footer-logo {
-        font-size: 2.1rem;
+        font-family: 'Montserrat', 'Inter', sans-serif;
+        font-weight: 600;
+        font-size: 1.75rem;
+        letter-spacing: 0.03em;
+        line-height: 1.3;
         color: #E6E6FA;
         margin-bottom: 0.9rem;
       }
@@ -170,8 +175,11 @@ const ogImageUrl = image.startsWith('http') ? image : `${siteUrl}${image}`;
 
       .footer-contacts h4,
       .footer-social h4 {
+        font-family: 'Montserrat', 'Inter', sans-serif;
+        font-weight: 600;
         color: #E6E6FA;
-        font-size: 1.35rem;
+        font-size: 1.25rem;
+        letter-spacing: 0.02em;
         margin-bottom: 1.3rem;
       }
 
@@ -265,7 +273,7 @@ const ogImageUrl = image.startsWith('http') ? image : `${siteUrl}${image}`;
         }
 
         .footer-logo {
-          font-size: 1.85rem;
+          font-size: 1.5rem;
         }
       }
     </style>
