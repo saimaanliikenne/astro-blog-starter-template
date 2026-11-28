@@ -33,20 +33,18 @@ const {
 </div>
 
 <script>
-  // Функция динамической загрузки Google Analytics (G-97FKWK3ECR) строго после согласия
   function loadGoogleAnalytics(gaId) {
     if (!gaId) return;
-    if (window.gaInitialized) return; // Не загружаем повторно при переходах Astro ViewTransitions
+    window[`ga-disable-${gaId}`] = false;
 
+    if (window.gaInitialized) return;
     window.gaInitialized = true;
 
-    // 1. Подключаем скрипт gtag.js
     const script = document.createElement('script');
     script.async = true;
     script.src = `https://googletagmanager.com{gaId}`;
     document.head.appendChild(script);
 
-    // 2. Инициализируем аналитику
     window.dataLayer = window.dataLayer || [];
     function gtag() {
       window.dataLayer.push(arguments);
@@ -59,30 +57,45 @@ const {
     });
   }
 
+  // Полное отключение GA и удаление куки при отзыве согласия (GDPR)
+  function revokeGoogleAnalytics(gaId) {
+    if (gaId) {
+      window[`ga-disable-${gaId}`] = true;
+    }
+
+    const cookies = document.cookie.split(';');
+    const domain = window.location.hostname;
+    const rootDomain = domain.replace(/^www\./, '');
+
+    for (const cookie of cookies) {
+      const name = cookie.split('=')[0].trim();
+      if (name.startsWith('_ga') || name.startsWith('_gid') || name.startsWith('_gat')) {
+        document.cookie = `${name}=; expires=Thu, 01 Jan 1970 00:00:00 UTC; path=/;`;
+        document.cookie = `${name}=; expires=Thu, 01 Jan 1970 00:00:00 UTC; path=/; domain=.${rootDomain};`;
+      }
+    }
+  }
+
   function initCookieConsent() {
     const banner = document.getElementById('cookie-consent');
     const acceptBtn = document.getElementById('cookie-accept');
     const rejectBtn = document.getElementById('cookie-reject');
+    const openSettingsBtn = document.getElementById('open-cookie-settings');
 
     if (!banner) return;
 
     const gaId = banner.dataset.gaId || 'G-97FKWK3ECR';
     const savedConsent = localStorage.getItem('cookieConsent');
 
-    // Если пользователь уже принял куки ранее — скрываем баннер и запускаем аналитику
     if (savedConsent === 'accepted') {
       banner.style.display = 'none';
       loadGoogleAnalytics(gaId);
-      return;
-    }
-
-    // Если пользователь ранее выбрал "Только необходимые" — скрываем баннер и НЕ запускаем аналитику
-    if (savedConsent === 'rejected') {
+    } else if (savedConsent === 'rejected') {
       banner.style.display = 'none';
-      return;
+      revokeGoogleAnalytics(gaId);
     }
 
-    // Кнопка "Hyväksyn evästeet" (Разрешить всё)
+    // Принять все cookies
     if (acceptBtn) {
       acceptBtn.onclick = () => {
         localStorage.setItem('cookieConsent', 'accepted');
@@ -91,11 +104,19 @@ const {
       };
     }
 
-    // Кнопка "Vain välttämättömät" (Только необходимые)
+    // Только необходимые / Отзыв согласия
     if (rejectBtn) {
       rejectBtn.onclick = () => {
         localStorage.setItem('cookieConsent', 'rejected');
         banner.style.display = 'none';
+        revokeGoogleAnalytics(gaId);
+      };
+    }
+
+    // Повторное открытие окна настроек по кнопке в футере
+    if (openSettingsBtn) {
+      openSettingsBtn.onclick = () => {
+        banner.style.display = 'block';
       };
     }
   }
