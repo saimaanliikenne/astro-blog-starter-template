@@ -1,14 +1,38 @@
 ---
-const lightsCount = 20;
-const lights = Array.from({ length: lightsCount });
+const snowflakesCount = 18;
+const snowflakes = Array.from({ length: snowflakesCount });
 ---
 
 <ul id="joulu-garland" class="joulu-garland" aria-hidden="true" transition:persist>
-  {lights.map((_, i) => (
+  {snowflakes.map((_, i) => (
     <li
-      class={`bulb ${i % 2 === 0 ? 'warm-gold' : 'soft-amber'}`}
-      style={`animation-delay: ${(i % 5) * 0.5}s;`}
-    ></li>
+      class={`snowflake-item ${i % 2 === 0 ? 'ice-teal' : 'nordic-blue'}`}
+      style={`animation-delay: ${(i % 5) * 0.6}s;`}
+    >
+      {/* Тонкая нить крепления */}
+      <span class="thread"></span>
+      {/* Векторная снежинка */}
+      <svg
+        class="flake-svg"
+        width={i % 2 === 0 ? '15' : '12'}
+        height={i % 2 === 0 ? '15' : '12'}
+        viewBox="0 0 24 24"
+        fill="none"
+        stroke="currentColor"
+        stroke-width="2"
+        stroke-linecap="round"
+        stroke-linejoin="round"
+      >
+        <line x1="12" y1="2" x2="12" y2="22" />
+        <line x1="2" y1="12" x2="22" y2="12" />
+        <line x1="4.93" y1="4.93" x2="19.07" y2="19.07" />
+        <line x1="19.07" y1="4.93" x2="4.93" y2="19.07" />
+        <polyline points="9 4 12 7 15 4" />
+        <polyline points="9 20 12 17 15 20" />
+        <polyline points="4 9 7 12 4 15" />
+        <polyline points="20 9 17 12 20 15" />
+      </svg>
+    </li>
   ))}
 </ul>
 
@@ -17,7 +41,7 @@ const lights = Array.from({ length: lightsCount });
     const garland = document.getElementById('joulu-garland');
     if (!garland) return;
 
-    // Огоньки включены сразу и работают постоянно
+    // Включено сразу
     const isChristmasSeason = true;
 
     garland.style.display = isChristmasSeason ? 'flex' : 'none';
@@ -33,7 +57,7 @@ const lights = Array.from({ length: lightsCount });
     top: 0;
     left: 0;
     width: 100%;
-    height: 26px;
+    height: 36px;
     margin: 0;
     padding: 0 24px;
     list-style: none;
@@ -45,62 +69,75 @@ const lights = Array.from({ length: lightsCount });
     box-sizing: border-box;
   }
 
-  /* Тонкий провод в цвет тёмно-бирюзовой темы сайта */
+  /* Верхний провод гирлянды */
   .joulu-garland::before {
     content: "";
     position: absolute;
-    top: -14px;
+    top: -12px;
     left: 0;
     width: 100%;
-    height: 18px;
-    border-bottom: 1.5px solid rgba(42, 107, 95, 0.45);
+    height: 16px;
+    border-bottom: 1.5px solid rgba(42, 107, 95, 0.35);
     border-radius: 50%;
   }
 
-  .bulb {
+  .snowflake-item {
     position: relative;
-    top: 4px;
-    width: 7px;
-    height: 11px;
-    border-radius: 50%;
-    animation: nordic-glow 3s infinite ease-in-out;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    transform-origin: top center;
+    animation: flake-sway 4s infinite ease-in-out;
   }
 
-  /* Миниатюрный цоколь */
-  .bulb::before {
-    content: "";
-    position: absolute;
-    top: -3px;
-    left: 2px;
-    width: 3px;
-    height: 3.5px;
-    background: #1a2a2a;
-    border-radius: 1px;
+  /* Вертикальная ниточка от провода до снежинки */
+  .thread {
+    width: 1px;
+    height: 6px;
+    background: rgba(42, 107, 95, 0.4);
   }
 
-  /* Насыщенный золотой */
-  .warm-gold {
-    background: radial-gradient(circle at 35% 35%, #fef08a, #f59e0b 65%, #b45309 100%);
-    color: #f59e0b;
+  /* Чередуем длину ниточек для естественного вида */
+  .snowflake-item:nth-child(odd) .thread {
+    height: 10px;
   }
 
-  /* Глубокий янтарный */
-  .soft-amber {
-    background: radial-gradient(circle at 35% 35%, #fde68a, #d97706 65%, #92400e 100%);
-    color: #d97706;
+  .flake-svg {
+    filter: drop-shadow(0 1px 2px rgba(26, 42, 42, 0.25));
+    animation: flake-twinkle 3.2s infinite ease-in-out;
+    animation-delay: inherit;
   }
 
-  @keyframes nordic-glow {
+  /* Оттенки снежинок в палитре Saimaa */
+  .ice-teal {
+    color: #2a6b5f;
+  }
+
+  .nordic-blue {
+    color: #1e3a5f;
+  }
+
+  /* Мягкое покачивание на нити */
+  @keyframes flake-sway {
     0%, 100% {
-      opacity: 0.55;
-      box-shadow: 0 1px 4px rgba(26, 42, 42, 0.35);
+      transform: rotate(-3deg);
+    }
+    50% {
+      transform: rotate(3deg);
+    }
+  }
+
+  /* Деликатное мерцание и ледяное сияние */
+  @keyframes flake-twinkle {
+    0%, 100% {
+      opacity: 0.65;
+      filter: drop-shadow(0 1px 2px rgba(26, 42, 42, 0.2));
     }
     50% {
       opacity: 1;
-      box-shadow:
-        0 1px 3px rgba(26, 42, 42, 0.3),
-        0 2px 10px currentColor,
-        0 0 18px rgba(245, 158, 11, 0.85);
+      filter:
+        drop-shadow(0 1px 2px rgba(26, 42, 42, 0.25))
+        drop-shadow(0 0 6px rgba(48, 213, 200, 0.75));
     }
   }
 
@@ -108,15 +145,16 @@ const lights = Array.from({ length: lightsCount });
     .joulu-garland {
       padding: 0 12px;
     }
-    .bulb:nth-child(even) {
+    .snowflake-item:nth-child(even) {
       display: none;
     }
   }
 
   @media (prefers-reduced-motion: reduce) {
-    .bulb {
+    .snowflake-item,
+    .flake-svg {
       animation: none;
-      opacity: 0.9;
+      opacity: 0.85;
     }
   }
 </style>
