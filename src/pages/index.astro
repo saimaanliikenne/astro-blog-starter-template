@@ -1,6 +1,5 @@
 ---
 import PageLayout from '../layouts/PageLayout.astro';
-import CookieConsent from '../components/CookieConsent.astro';
 ---
 
 <PageLayout 
@@ -38,7 +37,7 @@ import CookieConsent from '../components/CookieConsent.astro';
         <!-- Lappeenranta -->
         <a href="/lappeenranta" class="block-card">
           <div class="block-image">
-            <img src="/images/blog/lappeenranta.jpg" alt="Lappeenranta" loading="lazy">
+            <img src="/images/blog/lappeenranta.jpg" alt="Lappeenranta" loading="lazy" />
           </div>
           <div class="block-content">
             <span class="label">Kaupunki</span>
@@ -54,7 +53,7 @@ import CookieConsent from '../components/CookieConsent.astro';
         <!-- Imatra -->
         <a href="/imatra" class="block-card">
           <div class="block-image">
-            <img src="/images/blog/imatrankoski.jpg" alt="Imatra" loading="lazy">
+            <img src="/images/blog/imatrankoski.jpg" alt="Imatra" loading="lazy" />
           </div>
           <div class="block-content">
             <span class="label">Luonto & kylpylä</span>
@@ -70,7 +69,7 @@ import CookieConsent from '../components/CookieConsent.astro';
         <!-- Kansallispuistot -->
         <a href="/puistot" class="block-card">
           <div class="block-image">
-            <img src="/images/blog/ranta.jpg" alt="Kansallispuistot & Retkeily" loading="lazy">
+            <img src="/images/blog/ranta.jpg" alt="Kansallispuistot & Retkeily" loading="lazy" />
           </div>
           <div class="block-content">
             <span class="label">Retkeily</span>
@@ -84,9 +83,9 @@ import CookieConsent from '../components/CookieConsent.astro';
         </a>
 
         <!-- Järvisydän -->
-        <a href="https://www.jarvisydan.com/" target="_blank" rel="noopener" class="block-card">
+        <a href="https://www.jarvisydan.com/" target="_blank" rel="noopener noreferrer" class="block-card">
           <div class="block-image">
-            <img src="/images/blog/Linnansaari.jpg" alt="Nature Hotel & Spa Resort Järvisydän" loading="lazy">
+            <img src="/images/blog/Linnansaari.jpg" alt="Nature Hotel & Spa Resort Järvisydän" loading="lazy" />
           </div>
           <div class="block-content">
             <span class="label">Suosittelemme</span>
@@ -108,12 +107,12 @@ import CookieConsent from '../components/CookieConsent.astro';
     <div class="container">
       <h2 class="section-title">Galleria – Etelä-Karjala kauneimmillaan</h2>
       <div class="gallery-grid">
-        <img src="/images/blog/church.jpg" alt="Saimaa" loading="lazy">
-        <img src="/images/blog/imatrasammer.jpg" alt="Lappeenranta" loading="lazy">
-        <img src="/images/blog/castle.jpg" alt="Imatrankoski" loading="lazy">
-       <img src="/images/blog/karelia.jpg" alt="Imatrankoski" loading="lazy">
-       <img src="/images/blog/karhu.jpg" alt="Imatrankoski" loading="lazy">
-       <img src="/images/blog/hk_linna.jpg" alt="Imatrankoski" loading="lazy">
+        <img src="/images/blog/church.jpg" alt="Saimaan ranta ja kirkko" loading="lazy" />
+        <img src="/images/blog/imatrasammer.jpg" alt="Kesäinen Imatra ja Vuoksi" loading="lazy" />
+        <img src="/images/blog/castle.jpg" alt="Imatran Valtionhotelli" loading="lazy" />
+        <img src="/images/blog/karelia.jpg" alt="Etelä-Karjalan järvimaisema" loading="lazy" />
+        <img src="/images/blog/karhu.jpg" alt="Karjalan luonto ja patsas" loading="lazy" />
+        <img src="/images/blog/hk_linna.jpg" alt="Lappeenrannan linnoitus" loading="lazy" />
       </div>
     </div>
   </section>
@@ -133,8 +132,6 @@ import CookieConsent from '../components/CookieConsent.astro';
       </div>
     </div>
   </section>
-
-  <CookieConsent />
 
 </PageLayout>
 
@@ -173,7 +170,7 @@ import CookieConsent from '../components/CookieConsent.astro';
     font-weight: 800;
     line-height: 1.05;
     color: #E6E6FA;
-    text-shadow: 0 4px 25px rgba(0,0,0,0.5);
+    text-shadow: 0 4px 25px rgba(0, 0, 0, 0.5);
   }
 
   .lead {
@@ -225,11 +222,11 @@ import CookieConsent from '../components/CookieConsent.astro';
     color: #444;
   }
 
-  /* Все блоки одного размера + одинаковый интервал */
+  /* Карточки */
   .blocks-list {
     display: flex;
     flex-direction: column;
-    gap: 2.5rem; /* одинаковый интервал */
+    gap: 2.5rem;
   }
 
   .block-card {
@@ -238,7 +235,7 @@ import CookieConsent from '../components/CookieConsent.astro';
     background: white;
     border-radius: 24px;
     overflow: hidden;
-    box-shadow: 0 12px 35px rgba(0,0,0,0.1);
+    box-shadow: 0 12px 35px rgba(0, 0, 0, 0.1);
     text-decoration: none;
     color: inherit;
     transition: transform 0.35s ease, box-shadow 0.35s ease;
@@ -247,7 +244,7 @@ import CookieConsent from '../components/CookieConsent.astro';
 
   .block-card:hover {
     transform: translateY(-8px);
-    box-shadow: 0 20px 45px rgba(0,0,0,0.15);
+    box-shadow: 0 20px 45px rgba(0, 0, 0, 0.15);
   }
 
   .block-image {
@@ -302,91 +299,82 @@ import CookieConsent from '../components/CookieConsent.astro';
     font-size: 1.05rem;
   }
 
-  /* Gallery */
+  /* Галерея */
   .gallery-grid {
     display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
-    gap: 1.2rem;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 1.5rem;
   }
 
   .gallery-grid img {
     width: 100%;
     height: 260px;
     object-fit: cover;
-    border-radius: 16px;
-    box-shadow: 0 8px 20px rgba(0,0,0,0.1);
-    transition: transform 0.4s ease;
+    border-radius: 18px;
+    box-shadow: 0 8px 25px rgba(0, 0, 0, 0.1);
+    transition: transform 0.35s ease, box-shadow 0.35s ease;
   }
 
   .gallery-grid img:hover {
-    transform: scale(1.04);
+    transform: scale(1.03);
+    box-shadow: 0 14px 32px rgba(0, 0, 0, 0.16);
   }
 
-  /* Video */
+  /* Видео */
   .video-wrapper {
     position: relative;
-    padding-bottom: 42%;
+    padding-bottom: 56.25%;
     height: 0;
     overflow: hidden;
-    border-radius: 20px;
-    box-shadow: 0 15px 40px rgba(0,0,0,0.15);
-    max-width: 780px;
-    margin: 0 auto;
+    border-radius: 24px;
+    box-shadow: 0 15px 40px rgba(0, 0, 0, 0.15);
+    background: #000;
   }
 
   .video-wrapper iframe {
     position: absolute;
-    top: 0;
-    left: 0;
+    inset: 0;
     width: 100%;
     height: 100%;
+    border: 0;
   }
 
   /* Адаптивность */
-  @media (max-width: 800px) {
+  @media (max-width: 900px) {
     .block-card {
       grid-template-columns: 1fr;
-      min-height: auto;
     }
 
     .block-image {
       min-height: 240px;
+      max-height: 280px;
     }
 
-    .block-content {
-      padding: 2rem 1.8rem;
+    .gallery-grid {
+      grid-template-columns: repeat(2, 1fr);
     }
   }
 
-  @media (max-width: 768px) {
-    .hero {
-      height: 85vh;
-      min-height: 520px;
-    }
-
+  @media (max-width: 600px) {
     .section {
-      padding: 4rem 0;
+      padding: 3.5rem 0;
     }
 
     .section-title {
-      font-size: 2.2rem;
-    }
-
-    .intro-box h2 {
       font-size: 2rem;
+      margin-bottom: 2rem;
     }
 
-    .intro-box p {
-      font-size: 1.1rem;
+    .block-content {
+      padding: 1.8rem 1.5rem;
+    }
+
+    .gallery-grid {
+      grid-template-columns: 1fr;
     }
 
     .gallery-grid img {
-      height: 220px;
-    }
-
-    .video-wrapper {
-      max-width: 100%;
-      padding-bottom: 56.25%;
+      height: 230px;
     }
   }
 </style>
