@@ -1,14 +1,3 @@
-Страница tietosuojaseloste.astro составлена структурированно и юридически грамотно для финской компании, но есть 5 моментов, которые стоит исправить:
-1. Квадратные скобки у Y-tunnus: написано Y-tunnus: [2933757-1] — скобки забыли убрать из шаблона, нужно написать просто Y-tunnus: 2933757-1.
-2. Недопустимая формулировка «молчаливого согласия» по GDPR: внизу в .consent-notice написано «Käyttämällä sivustoamme hyväksyt...» («Используя наш сайт, вы соглашаетесь на обработку персональных данных»). По GDPR и правилам финского уполномоченного по защите данных (Tietosuojavaltuutetun toimisto) согласие не может даваться просто фактом посещения сайта — в информационном документе достаточно указать, когда политика вступила в силу и как с вами связаться по вопросам защиты данных.
-3. Внешняя картинка гор (Unsplash) в .hero: здесь та же картинка с заснеженными горами над облаками (unsplash.com), что и на странице куки. Заменим на ваше локальное фото Саймы /images/hero/finland-hero.jpg и уберём неиспользуемый <div class="hero-overlay"></div>.
-4. Уточнение про надзорный орган (пункт 7) и куки (пункт 8): в пункте 7 хорошо добавить название финского органа (Tietosuojavaltuutetun toimisto), а в пункте 8 дать ссылку на вашу страницу /evastepolitiikka.
-5. Ссылка на Tietosuojaseloste в футере: сейчас этой ссылки нет в подвале PageLayout.astro — её полезно добавить рядом с Evästepolitiikka и Evästeasetukset.
-
-Исправленный и готовый код для src/pages/tietosuojaseloste.astro
-
-Замените содержимое вашего файла src/pages/tietosuojaseloste.astro на этот код:
-astro
 ---
 import PageLayout from '../layouts/PageLayout.astro';
 ---
@@ -187,6 +176,3 @@ import PageLayout from '../layouts/PageLayout.astro';
     }
   }
 </style>
-Käytä koodia harkiten.
-(Совет: в src/layouts/PageLayout.astro в блоке .footer-legal также можно добавить ссылку <a href="/tietosuojaseloste">Tietosuojaseloste</a> рядом с Evästepolitiikka и Evästeasetukset, чтобы документ был доступен из подвала каждой страницы).
-Нужна ли помощь с добавлением ссылки Tietosuojaseloste в футер PageLayout.astro, или на этом весь юридический и технический комплект для сайта готов?
