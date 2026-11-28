@@ -1,1 +1,123 @@
+---
+const lightsCount = 20;
+const lights = Array.from({ length: lightsCount });
+---
+
+<ul id="joulu-garland" class="joulu-garland" aria-hidden="true" transition:persist>
+  {lights.map((_, i) => (
+    <li
+      class={`bulb ${i % 2 === 0 ? 'warm-gold' : 'soft-amber'}`}
+      style={`animation-delay: ${(i % 5) * 0.5}s;`}
+    ></li>
+  ))}
+</ul>
+
+<script>
+  function updateJouluGarland() {
+    const garland = document.getElementById('joulu-garland');
+    if (!garland) return;
+
+    const now = new Date();
+    const month = now.getMonth(); // 11 = декабрь
+    const day = now.getDate();
+
+    // Показываем с 18 по 27 декабря (включая Рождество 24-26 декабря)
+    const isChristmasSeason = month === 11 && day >= 18 && day <= 27;
+
+    garland.style.display = isChristmasSeason ? 'flex' : 'none';
+  }
+
+  // Запуск при первой загрузке и при переходах Astro View Transitions
+  updateJouluGarland();
+  document.addEventListener('astro:page-load', updateJouluGarland);
+</script>
+
+<style>
+  .joulu-garland {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 22px;
+    margin: 0;
+    padding: 0 24px;
+    list-style: none;
+    display: none; /* Включается скриптом в нужные даты */
+    justify-content: space-between;
+    pointer-events: none;
+    z-index: 9999;
+    overflow: hidden;
+    box-sizing: border-box;
+  }
+
+  /* Тонкий провод */
+  .joulu-garland::before {
+    content: "";
+    position: absolute;
+    top: -14px;
+    left: 0;
+    width: 100%;
+    height: 18px;
+    border-bottom: 1px solid rgba(148, 163, 184, 0.35);
+    border-radius: 50%;
+  }
+
+  .bulb {
+    position: relative;
+    top: 4px;
+    width: 6px;
+    height: 9px;
+    border-radius: 50%;
+    animation: nordic-glow 3.2s infinite ease-in-out;
+  }
+
+  /* Миниатюрный цоколь */
+  .bulb::before {
+    content: "";
+    position: absolute;
+    top: -3px;
+    left: 1.5px;
+    width: 3px;
+    height: 3px;
+    background: #475569;
+    border-radius: 1px;
+  }
+
+  .warm-gold {
+    background: #fde68a;
+    color: #fbbf24;
+  }
+
+  .soft-amber {
+    background: #fed7aa;
+    color: #f59e0b;
+  }
+
+  @keyframes nordic-glow {
+    0%, 100% {
+      opacity: 0.3;
+      box-shadow: 0 0 2px currentColor;
+    }
+    50% {
+      opacity: 0.95;
+      box-shadow: 0 2px 8px currentColor, 0 0 14px currentColor;
+    }
+  }
+
+  @media (max-width: 640px) {
+    .joulu-garland {
+      padding: 0 10px;
+    }
+    .bulb:nth-child(even) {
+      display: none; /* На телефонах оставляем вдвое меньше огоньков, чтобы не мельтешили */
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .bulb {
+      animation: none;
+      opacity: 0.7;
+    }
+  }
+</style>
 
