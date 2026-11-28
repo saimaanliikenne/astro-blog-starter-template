@@ -87,10 +87,12 @@ import PageLayout from '../layouts/PageLayout.astro';
       <div class="tabs-box">
 
         <div class="tabs-nav">
-          <button class="tab-btn" data-tab="weekend" type="button">
+          <button class="tab-btn tab-weekend" data-tab="weekend" type="button">
+            <span class="tab-emoji">☀️</span>
             Viikonloppu
           </button>
-          <button class="tab-btn active" data-tab="winter" type="button">
+          <button class="tab-btn tab-winter active" data-tab="winter" type="button">
+            <span class="tab-emoji">❄️</span>
             Talvella
           </button>
         </div>
@@ -171,13 +173,32 @@ import PageLayout from '../layouts/PageLayout.astro';
           <p>
             Tammikuun lopusta maaliskuuhun satamassa toimii Talvisatama. Siellä on lumiliukumäki,
             napakelkkaa, teemapäiviä ja iltatulia. Paikka sopii erinomaisesti sekä lapsiperheille
-            että niille, jotka halvovat vain istahtaa lämpimän juoman ääreen.
+            että niille, jotka haluavat vain istahtaa lämpimän juoman ääreen.
+          </p>
+
+          <h3>Joulutori ja joulun odotus</h3>
+          <p>
+            Joulu tekee Lappeenrannasta erityisen tunnelmallisen. Marraskuun lopulla ja joulukuussa
+            kaupunki syttyy valoihin, ja linnoituksen alueella järjestetään perinteinen joulutori.
+            Myyntikojuissa on käsitöitä, jouluherkkuja, glögiä ja paikallisia tuotteita. Ilmassa
+            tuoksuu piparkakku ja lämmin mausteinen juoma.
+          </p>
+          <p>
+            Ennen joulua kaupungissa on myös konsertteja, adventtitapahtumia ja perheille suunnattuja
+            ohjelmia. Keskustan kadut ja sataman ympäristö koristellaan valoketjuin, ja illalla
+            kaupunki näyttää lähes satumaiselta. Monet tulevat Lappeenrantaan juuri joulun alla
+            nauttimaan rauhallisesta tunnelmasta, ostoksista ja lämpimästä yhteishengestä.
+          </p>
+          <p>
+            Jos vierailet joulukuussa, kannattaa varata aikaa sekä joulutorille että hiljaiseen
+            kävelyyn linnoituksessa – lumen, valojen ja historian yhdistelmä jää mieleen pitkäksi aikaa.
           </p>
 
           <div class="winter-tip">
             <strong>Vinkki viikonlopuksi:</strong>
             Aloita aamu hiihtolenkillä tai kävelyllä jäällä, vietä iltapäivä linnoituksessa
-            ja päätä päivä saunaan ja hyvään ruokaan. Näin Lappeenranta näyttää talvisen parhaimman puolensa.
+            ja päätä päivä saunaan ja hyvään ruokaan. Joulukuussa lisää ohjelmaan joulutorin –
+            näin Lappeenranta näyttää talvisen ja joulun parhaan puolensa.
           </div>
 
           <p class="closing">
@@ -421,7 +442,6 @@ import PageLayout from '../layouts/PageLayout.astro';
     text-align: center;
   }
 
-  /* Прозрачные кнопки-капли для названий */
   .drop-label {
     display: inline-block;
     font-size: 0.92rem;
@@ -458,39 +478,75 @@ import PageLayout from '../layouts/PageLayout.astro';
   .tabs-nav {
     display: flex;
     justify-content: center;
-    gap: 0.75rem;
-    padding: 1rem 1rem 0.85rem;
-    background: transparent;
+    gap: 1rem;
+    padding: 1.15rem 1rem 0.95rem;
+    flex-wrap: wrap;
   }
 
-  /* Лиловые прозрачные кнопки-капли */
+  /* Общий размер — длиннее, одинаковые */
   .tab-btn {
-    padding: 0.7rem 1.6rem;
-    border: 1.5px solid rgba(140, 120, 180, 0.45);
-    background: rgba(230, 220, 245, 0.35);
+    min-width: 200px;
+    padding: 0.85rem 2.2rem;
     border-radius: 999px;
-    font-size: 0.95rem;
+    font-size: 1rem;
     font-weight: 600;
-    color: #6b5a8a;
     cursor: pointer;
     transition: all 0.3s ease;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.5rem;
     backdrop-filter: blur(8px);
     -webkit-backdrop-filter: blur(8px);
-    box-shadow: 0 2px 12px rgba(100, 80, 140, 0.08);
   }
 
-  .tab-btn:hover {
-    background: rgba(210, 195, 235, 0.55);
-    border-color: rgba(130, 110, 175, 0.6);
+  .tab-emoji {
+    font-size: 1.15rem;
+    line-height: 1;
+  }
+
+  /* Viikonloppu — лиловая капля + солнышко */
+  .tab-weekend {
+    border: 1.5px solid rgba(140, 120, 180, 0.5);
+    background: rgba(230, 220, 245, 0.4);
+    color: #6b5a8a;
+    box-shadow: 0 2px 12px rgba(100, 80, 140, 0.1);
+  }
+
+  .tab-weekend:hover {
+    background: rgba(210, 195, 235, 0.6);
+    border-color: rgba(130, 110, 175, 0.65);
     color: #5a4a7a;
     transform: translateY(-2px);
   }
 
-  .tab-btn.active {
-    background: rgba(180, 155, 220, 0.45);
-    border-color: rgba(130, 100, 180, 0.7);
+  .tab-weekend.active {
+    background: rgba(180, 155, 220, 0.5);
+    border-color: rgba(130, 100, 180, 0.75);
     color: #4a3a6a;
-    box-shadow: 0 4px 18px rgba(120, 90, 170, 0.2);
+    box-shadow: 0 4px 18px rgba(120, 90, 170, 0.22);
+  }
+
+  /* Talvella — бирюзовая капля + снежинка */
+  .tab-winter {
+    border: 1.5px solid rgba(48, 180, 175, 0.5);
+    background: rgba(200, 240, 235, 0.4);
+    color: #0a6b66;
+    box-shadow: 0 2px 12px rgba(0, 120, 110, 0.1);
+  }
+
+  .tab-winter:hover {
+    background: rgba(170, 230, 225, 0.6);
+    border-color: rgba(40, 170, 165, 0.7);
+    color: #085a56;
+    transform: translateY(-2px);
+  }
+
+  .tab-winter.active {
+    background: rgba(120, 210, 200, 0.5);
+    border-color: rgba(30, 160, 150, 0.75);
+    color: #064d49;
+    box-shadow: 0 4px 18px rgba(0, 140, 130, 0.22);
   }
 
   .tab-content {
@@ -645,8 +701,10 @@ import PageLayout from '../layouts/PageLayout.astro';
       height: 170px;
     }
 
-    .tabs-nav {
-      flex-wrap: wrap;
+    .tab-btn {
+      min-width: 160px;
+      padding: 0.75rem 1.5rem;
+      font-size: 0.95rem;
     }
 
     .hero-badge {
