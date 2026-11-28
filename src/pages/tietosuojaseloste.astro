@@ -1,3 +1,14 @@
+Страница tietosuojaseloste.astro составлена структурированно и юридически грамотно для финской компании, но есть 5 моментов, которые стоит исправить:
+1. Квадратные скобки у Y-tunnus: написано Y-tunnus: [2933757-1] — скобки забыли убрать из шаблона, нужно написать просто Y-tunnus: 2933757-1.
+2. Недопустимая формулировка «молчаливого согласия» по GDPR: внизу в .consent-notice написано «Käyttämällä sivustoamme hyväksyt...» («Используя наш сайт, вы соглашаетесь на обработку персональных данных»). По GDPR и правилам финского уполномоченного по защите данных (Tietosuojavaltuutetun toimisto) согласие не может даваться просто фактом посещения сайта — в информационном документе достаточно указать, когда политика вступила в силу и как с вами связаться по вопросам защиты данных.
+3. Внешняя картинка гор (Unsplash) в .hero: здесь та же картинка с заснеженными горами над облаками (unsplash.com), что и на странице куки. Заменим на ваше локальное фото Саймы /images/hero/finland-hero.jpg и уберём неиспользуемый <div class="hero-overlay"></div>.
+4. Уточнение про надзорный орган (пункт 7) и куки (пункт 8): в пункте 7 хорошо добавить название финского органа (Tietosuojavaltuutetun toimisto), а в пункте 8 дать ссылку на вашу страницу /evastepolitiikka.
+5. Ссылка на Tietosuojaseloste в футере: сейчас этой ссылки нет в подвале PageLayout.astro — её полезно добавить рядом с Evästepolitiikka и Evästeasetukset.
+
+Исправленный и готовый код для src/pages/tietosuojaseloste.astro
+
+Замените содержимое вашего файла src/pages/tietosuojaseloste.astro на этот код:
+astro
 ---
 import PageLayout from '../layouts/PageLayout.astro';
 ---
@@ -7,7 +18,6 @@ import PageLayout from '../layouts/PageLayout.astro';
   description="Tietosuojaseloste – Miten käsittelemme henkilötietojasi">
   
   <div class="hero">
-    <div class="hero-overlay"></div>
     <div class="hero-content">
       <h1>Tietosuojaseloste</h1>
       <p class="lead">Matkatoimisto Saimaan Liikenne OY</p>
@@ -18,68 +28,60 @@ import PageLayout from '../layouts/PageLayout.astro';
     <div class="container">
       <div class="privacy-box">
 
-        <p class="last-updated">Viimeksi päivitetty: 29.5.2026</p>
+        <p class="last-updated">Viimeksi päivitetty: 28.11.2026</p>
 
         <h2>1. Rekisterinpitäjä</h2>
         <p>
-          Matkatoimisto Saimaan Liikenne OY<br>
-          Kauppakatu 40 B 27<br>
-          53100 Lappeenranta<br>
-          Y-tunnus: [2933757-1]
+          <strong>Matkatoimisto Saimaan Liikenne OY</strong><br />
+          Kauppakatu 40 B 27<br />
+          53100 Lappeenranta<br />
+          Y-tunnus: 2933757-1
         </p>
 
         <h2>2. Yhteydenotto tietosuoja-asioissa</h2>
         <p>
-          Sähköposti: <a href="mailto:info@saimaanliikenne.fi">info@saimaanliikenne.fi</a><br>
-          Puhelin: +358 50 556 8889
+          Sähköposti: <a href="mailto:info@saimaanliikenne.fi">info@saimaanliikenne.fi</a><br />
+          Puhelin: <a href="tel:+358505568889">+358 50 556 8889</a>
         </p>
 
-        <h2>3. Keräämämme tiedot</h2>
-        <p>Käsittelemme seuraavia henkilötietoja:</p>
+        <h2>3. Keräämämme tiedot ja käsittelyn tarkoitus</h2>
+        <p>Käsittelemme henkilötietoja EU:n yleisen tietosuoja-asetuksen (GDPR) mukaisesti seuraaviin tarkoituksiin:</p>
         <ul>
-          <li>Nimi ja yhteystiedot (sähköposti, puhelin, osoite)</li>
-          <li>Matkan varaustiedot ja maksutiedot</li>
-          <li>Asiakaspalvelun keskustelut</li>
-          <li>Markkinointiluvat ja -kiellot</li>
-          <li>Evästeiden kautta kerätty verkkokäyttäytyminen</li>
+          <li><strong>Asiakassuhteen hoitaminen ja yhteydenotot:</strong> nimi, sähköpostiosoite, puhelinnumero ja viestin sisältö (yhteydenottolomake ja asiakaspalvelu).</li>
+          <li><strong>Matkavarausten toteuttaminen:</strong> varaus- ja maksutiedot sekä matkustajatiedot.</li>
+          <li><strong>Verkkosivuston kehittäminen ja analytiikka:</strong> evästeiden avulla kerätyt anonyymit kävijätiedot (vain erillisellä suostumuksellasi).</li>
+          <li><strong>Markkinointi:</strong> uutiskirjeet ja tarjoukset vain nimenomaisella suostumuksellasi.</li>
         </ul>
 
-        <h2>4. Mihin käytämme tietojasi</h2>
-        <ul>
-          <li>Matkavarausten käsittelyyn ja toteuttamiseen</li>
-          <li>Asiakaspalveluun ja viestintään</li>
-          <li>Laskutukseen ja maksujen hallintaan</li>
-          <li>Markkinointiin (vain suostumuksella)</li>
-          <li>Palvelun kehittämiseen ja analytiikkaan</li>
-        </ul>
-
-        <h2>5. Tietojen luovuttaminen</h2>
+        <h2>4. Tietojen luovuttaminen ja siirto</h2>
         <p>
-          Emme myy henkilötietojasi kolmansille osapuolille. Tietoja voidaan luovuttaa luotettaville palveluntarjoajille (esim. maksupalvelut, majoituskumppanit), jotka käsittelevät tietoja vain meidän ohjeistuksemme mukaan.
+          Emme myy tai vuokraa henkilötietojasi kolmansille osapuolille. Tietoja voidaan luovuttaa vain luotettaville palveluntarjoajille ja matkakumppaneille (esim. majoitus- ja maksupalvelut) siltä osin kuin se on välttämätöntä tilaamasi palvelun toteuttamiseksi.
         </p>
 
-        <h2>6. Tietojen säilytysaika</h2>
+        <h2>5. Tietojen säilytysaika ja suojaus</h2>
         <p>
-          Säilytämme tietojasi vain niin kauan kuin on tarpeen tarkoituksen toteuttamiseksi tai lain velvoitteiden täyttämiseksi.
+          Säilytämme henkilötietoja vain niin kauan kuin on tarpeen edellä määriteltyjen tarkoitusten toteuttamiseksi tai kirjanpito- ja matkapakettilainsäädännön velvoitteiden täyttämiseksi. Tiedot on suojattu asianmukaisin teknisin ja hallinnollisin toimenpitein.
         </p>
 
-        <h2>7. Oikeutesi</h2>
-        <p>Sinulla on oikeus:</p>
+        <h2>6. Rekisteröidyn oikeudet</h2>
+        <p>Sinulla on tietosuojalainsäädännön mukaisesti oikeus:</p>
         <ul>
-          <li>Saada pääsy omiin tietoihisi</li>
-          <li>Pyytää tietojen oikaisua tai poistamista</li>
-          <li>Peruuttaa suostumuksesi markkinointiin</li>
-          <li>Tehdä valitus valvontaviranomaiselle</li>
+          <li>Tarkastaa sinusta tallennetut henkilötiedot</li>
+          <li>Pyytää virheellisten tai puutteellisten tietojen oikaisua</li>
+          <li>Pyytää tietojesi poistamista tai käsittelyn rajoittamista</li>
+          <li>Peruuttaa antamasi suostumus milloin tahansa</li>
+          <li>Tehdä valitus valvontaviranomaiselle (<a href="https://tietosuoja.fi" target="_blank" rel="noopener noreferrer">Tietosuojavaltuutetun toimisto</a>)</li>
         </ul>
 
-        <h2>8. Evästeet</h2>
+        <h2>7. Evästeet</h2>
         <p>
-          Sivustomme käyttää evästeitä parantamaan käyttökokemusta ja analytiikkaa. Voit hallita evästeasetuksiasi selaimen asetuksista.
+          Sivustomme käyttää evästeitä sivuston perustoimintojen varmistamiseksi sekä suostumuksellasi kävijäanalytiikkaan. Tarkemmat tiedot löydät <a href="/evastepolitiikka">evästepolitiikastamme</a>.
         </p>
 
         <div class="consent-notice">
           <p>
-            Käyttämällä sivustoamme hyväksyt tämän tietosuojaselosteen mukaisen henkilötietojesi käsittelyn.
+            Kaikki tietosuojaan liittyvät pyynnöt (tarkastus-, oikaisu- tai poistopyynnöt) voit lähettää sähköpostitse osoitteeseen 
+            <a href="mailto:info@saimaanliikenne.fi">info@saimaanliikenne.fi</a>.
           </p>
         </div>
 
@@ -91,68 +93,100 @@ import PageLayout from '../layouts/PageLayout.astro';
 
 <style>
   .hero {
-    height: 70vh;
-    min-height: 520px;
-    background: linear-gradient(rgba(0,80,90,0.7), rgba(0,50,70,0.85)), 
-                url('https://images.unsplash.com/photo-1506905925346-21bda4d32df4?auto=format&fit=crop&q=80') center/cover;
+    height: 55vh;
+    min-height: 400px;
+    background: linear-gradient(rgba(0, 80, 90, 0.72), rgba(0, 50, 70, 0.85)), 
+                url('/images/hero/finland-hero.jpg') center/cover no-repeat;
     display: flex;
     align-items: center;
     justify-content: center;
     color: white;
     text-align: center;
+    padding: 0 1.5rem;
+  }
+
+  .hero h1 {
+    font-size: clamp(2.4rem, 6vw, 4rem);
+    margin-bottom: 0.5rem;
+  }
+
+  .hero .lead {
+    font-size: 1.25rem;
+    opacity: 0.95;
   }
 
   .privacy-section {
-    padding: 5rem 0 6rem;
-    background: #f8f9f7;
+    padding: 4.5rem 1.5rem 6rem;
+    background: #E6E6FA;
+  }
+
+  .container {
+    max-width: 1100px;
+    margin: 0 auto;
   }
 
   .privacy-box {
     max-width: 900px;
     margin: 0 auto;
     background: white;
-    padding: 4rem 3.5rem;
+    padding: 3.5rem 3.5rem;
     border-radius: 24px;
-    box-shadow: 0 15px 50px rgba(0,0,0,0.1);
+    box-shadow: 0 15px 50px rgba(0, 0, 0, 0.08);
     line-height: 1.75;
   }
 
   h2 {
-    color: #006666;
-    margin-top: 3rem;
-    margin-bottom: 1.2rem;
-    font-size: 1.85rem;
+    color: #2a6b5f;
+    margin-top: 2.5rem;
+    margin-bottom: 1rem;
+    font-size: 1.8rem;
   }
 
   ul {
     padding-left: 1.5rem;
-    margin: 1.2rem 0;
+    margin: 1.1rem 0;
   }
 
   li {
-    margin-bottom: 0.6rem;
+    margin-bottom: 0.55rem;
+  }
+
+  .privacy-box a {
+    color: #2a6b5f;
+    font-weight: 500;
   }
 
   .last-updated {
     text-align: right;
-    color: #888;
-    font-size: 0.95rem;
-    margin-bottom: 2rem;
+    color: #64748b;
+    font-size: 0.92rem;
+    margin-bottom: 1.5rem;
   }
 
   .consent-notice {
-    margin-top: 4rem;
-    padding: 2rem;
-    background: #f0f9f9;
+    margin-top: 3rem;
+    padding: 1.8rem;
+    background: #e6f7f6;
+    border-left: 4px solid #30d5c8;
     border-radius: 16px;
     text-align: center;
-    font-size: 1.05rem;
+    font-size: 1.02rem;
   }
 
   @media (max-width: 768px) {
+    .privacy-section {
+      padding: 3rem 1rem 4rem;
+    }
+
     .privacy-box {
-      padding: 2.8rem 1.8rem;
-      margin: 0 1rem;
+      padding: 2.2rem 1.5rem;
+    }
+
+    h2 {
+      font-size: 1.5rem;
     }
   }
 </style>
+Käytä koodia harkiten.
+(Совет: в src/layouts/PageLayout.astro в блоке .footer-legal также можно добавить ссылку <a href="/tietosuojaseloste">Tietosuojaseloste</a> рядом с Evästepolitiikka и Evästeasetukset, чтобы документ был доступен из подвала каждой страницы).
+Нужна ли помощь с добавлением ссылки Tietosuojaseloste в футер PageLayout.astro, или на этом весь юридический и технический комплект для сайта готов?
