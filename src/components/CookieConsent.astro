@@ -1,12 +1,14 @@
 ---
 const { 
-  showBanner = true 
+  showBanner = true,
+  gaId = 'G-97FKWK3ECR'
 } = Astro.props;
 ---
 
 <div
   id="cookie-consent"
   class="cookie-banner"
+  data-ga-id={gaId}
   style={showBanner ? '' : 'display: none;'}
   transition:persist
 >
@@ -14,14 +16,14 @@ const {
     <div class="cookie-text">
       <p>
         Käytämme evästeitä parantaaksemme käyttökokemusta ja analysoidaksemme sivuston liikennettä. 
-        Jatkamalla sivuston käyttöä hyväksyt evästeiden käytön. 
+        Voit hyväksyä kaikki evästeet tai valita vain välttämättömät evästeet. 
         <a href="/evastepolitiikka">Lue lisää evästepolitiikastamme</a>.
       </p>
     </div>
     
     <div class="cookie-buttons">
-      <button type="button" id="cookie-settings" class="btn-secondary">
-        Hallitse evästeitä
+      <button type="button" id="cookie-reject" class="btn-secondary">
+        Vain välttämättömät
       </button>
       <button type="button" id="cookie-accept" class="btn-primary">
         Hyväksyn evästeet
@@ -31,37 +33,73 @@ const {
 </div>
 
 <script>
+  // Функция динамической загрузки Google Analytics (G-97FKWK3ECR) строго после согласия
+  function loadGoogleAnalytics(gaId) {
+    if (!gaId) return;
+    if (window.gaInitialized) return; // Не загружаем повторно при переходах Astro ViewTransitions
+
+    window.gaInitialized = true;
+
+    // 1. Подключаем скрипт gtag.js
+    const script = document.createElement('script');
+    script.async = true;
+    script.src = `https://googletagmanager.com{gaId}`;
+    document.head.appendChild(script);
+
+    // 2. Инициализируем аналитику
+    window.dataLayer = window.dataLayer || [];
+    function gtag() {
+      window.dataLayer.push(arguments);
+    }
+    window.gtag = gtag;
+
+    gtag('js', new Date());
+    gtag('config', gaId, {
+      anonymize_ip: true
+    });
+  }
+
   function initCookieConsent() {
     const banner = document.getElementById('cookie-consent');
     const acceptBtn = document.getElementById('cookie-accept');
-    const settingsBtn = document.getElementById('cookie-settings');
+    const rejectBtn = document.getElementById('cookie-reject');
 
     if (!banner) return;
 
-    // Проверяем, дал ли пользователь согласие ранее
-    if (localStorage.getItem('cookieConsent') === 'accepted') {
+    const gaId = banner.dataset.gaId || 'G-97FKWK3ECR';
+    const savedConsent = localStorage.getItem('cookieConsent');
+
+    // Если пользователь уже принял куки ранее — скрываем баннер и запускаем аналитику
+    if (savedConsent === 'accepted') {
+      banner.style.display = 'none';
+      loadGoogleAnalytics(gaId);
+      return;
+    }
+
+    // Если пользователь ранее выбрал "Только необходимые" — скрываем баннер и НЕ запускаем аналитику
+    if (savedConsent === 'rejected') {
       banner.style.display = 'none';
       return;
     }
 
-    // Принять все cookies (используем onclick, чтобы не дублировать обработчики при переходах)
+    // Кнопка "Hyväksyn evästeet" (Разрешить всё)
     if (acceptBtn) {
       acceptBtn.onclick = () => {
         localStorage.setItem('cookieConsent', 'accepted');
         banner.style.display = 'none';
-        console.log('✅ Käyttäjä hyväksyi evästeet');
+        loadGoogleAnalytics(gaId);
       };
     }
 
-    // Настройки cookies
-    if (settingsBtn) {
-      settingsBtn.onclick = () => {
-        alert('Evästeasetukset avataan pian... (tulevaisuudessa tähän voi tulla tarkempi hallintapaneeli)');
+    // Кнопка "Vain välttämättömät" (Только необходимые)
+    if (rejectBtn) {
+      rejectBtn.onclick = () => {
+        localStorage.setItem('cookieConsent', 'rejected');
+        banner.style.display = 'none';
       };
     }
   }
 
-  // Запускаем при первой загрузке и при каждом переходе Astro ViewTransitions
   initCookieConsent();
   document.addEventListener('astro:page-load', initCookieConsent);
 </script>
@@ -159,10 +197,10 @@ const {
     }
 
     .btn-primary, .btn-secondary {
-      padding: 0.75rem 1.4rem;
-      font-size: 0.95rem;
+      padding: 0.75rem 1.2rem;
+      font-size: 0.92rem;
       flex: 1;
-      max-width: 180px;
+      max-width: 195px;
     }
   }
 
@@ -172,8 +210,8 @@ const {
     }
 
     .btn-primary, .btn-secondary {
-      padding: 0.7rem 1rem;
-      font-size: 0.9rem;
+      padding: 0.7rem 0.9rem;
+      font-size: 0.88rem;
     }
   }
 </style>
