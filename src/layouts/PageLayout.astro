@@ -3,6 +3,7 @@
  * PageLayout.astro — Основной layout
  */
 import Navigation from '../components/Navigation.astro';
+import JouluGarland from '../components/JouluGarland.astro';
 import { ViewTransitions } from 'astro:transitions';
 
 const { title = 'Matkatoimisto Saimaan Liikenne OY', description = 'Unohtumattomat kesälomat Saimaalla' } = Astro.props;
@@ -31,6 +32,9 @@ const { title = 'Matkatoimisto Saimaan Liikenne OY', description = 'Unohtumattom
   </head>
 
   <body>
+    <!-- Рождественская гирлянда (активна с 18 по 27 декабря) -->
+    <JouluGarland />
+
     <!-- Навигация -->
     <Navigation currentPath={Astro.url.pathname} />
 
