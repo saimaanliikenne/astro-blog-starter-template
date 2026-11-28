@@ -1,32 +1,63 @@
 ---
 // src/components/Navigation.astro
-const { currentPage = 'home' } = Astro.props;
+const { currentPage = 'home', currentPath = '' } = Astro.props;
+
+// Определяем активный пункт меню по currentPath или currentPage
+const isActive = (path: string, pageKey: string) => {
+  if (currentPath) {
+    return currentPath === path || (path !== '/' && currentPath.startsWith(path));
+  }
+  return currentPage === pageKey;
+};
 ---
 
 <nav class="main-nav">
   <div class="nav-container">
-    <!-- Логотип -->
-    <a href="/" class="logo">
-      Matkatoimisto Saimaan Liikenne OY
+    <!-- Логотип-картинка -->
+    <a href="/" class="logo" aria-label="Matkatoimisto Saimaan Liikenne OY - Etusivu">
+      <img 
+        src="/images/logo/logo_SL.png" 
+        alt="Matkatoimisto Saimaan Liikenne OY" 
+        class="logo-img"
+      />
     </a>
 
     <!-- Десктопное меню -->
     <div class="nav-links">
-      <a href="/" class={currentPage === 'home' ? 'active' : ''}>Etusivu</a>
-      <a href="/lappeenranta" class={currentPage === 'lappeenranta' ? 'active' : ''}>Lappeenranta</a>
-      <a href="/imatra" class={currentPage === 'imatra' ? 'active' : ''}>Imatra</a>
-      <a href="/puistot" class={currentPage === 'retkeily' ? 'active' : ''}>Kansallispuistot & Retkeily</a>
-      <a href="/contact" class={currentPage === 'contact' ? 'active' : ''}>Contact</a>
+      <a href="/" class={isActive('/', 'home') ? 'active' : ''}>Etusivu</a>
+      <a href="/lappeenranta" class={isActive('/lappeenranta', 'lappeenranta') ? 'active' : ''}>Lappeenranta</a>
+      <a href="/imatra" class={isActive('/imatra', 'imatra') ? 'active' : ''}>Imatra</a>
+      <a href="/puistot" class={isActive('/puistot', 'retkeily') ? 'active' : ''}>Kansallispuistot & Retkeily</a>
+      <a href="/contact" class={isActive('/contact', 'contact') ? 'active' : ''}>Contact</a>
     </div>
+
+    <!-- Кнопка мобильного меню (гамбургер) -->
+    <button type="button" class="mobile-menu-btn" aria-label="Avaa valikko" aria-expanded="false">
+      <span></span>
+      <span></span>
+      <span></span>
+    </button>
+  </div>
+
+  <!-- Выпадающее мобильное меню -->
+  <div class="mobile-menu">
+    <a href="/" class={isActive('/', 'home') ? 'active' : ''}>Etusivu</a>
+    <a href="/lappeenranta" class={isActive('/lappeenranta', 'lappeenranta') ? 'active' : ''}>Lappeenranta</a>
+    <a href="/imatra" class={isActive('/imatra', 'imatra') ? 'active' : ''}>Imatra</a>
+    <a href="/puistot" class={isActive('/puistot', 'retkeily') ? 'active' : ''}>Kansallispuistot & Retkeily</a>
+    <a href="/contact" class={isActive('/contact', 'contact') ? 'active' : ''}>Contact</a>
+  </div>
+</nav>
 
 <style>
   .main-nav {
     position: sticky;
     top: 0;
     z-index: 1000;
-    background: rgba(255, 255, 255, 0.95);
+    background: rgba(255, 255, 255, 0.96);
     backdrop-filter: blur(12px);
     border-bottom: 1px solid #e0f0f0;
+    padding-top: 14px; /* Отступ сверху, чтобы гирлянда со снежинками не закрывала логотип и меню */
   }
 
   .nav-container {
@@ -36,19 +67,36 @@ const { currentPage = 'home' } = Astro.props;
     display: flex;
     align-items: center;
     justify-content: space-between;
-    height: 80px;
+    gap: 1.5rem;
+    height: 76px;
   }
 
   .logo {
-    font-size: 1.5rem;
-    font-weight: 700;
-    color: #006666;
+    display: inline-flex;
+    align-items: center;
     text-decoration: none;
+    flex-shrink: 1;
+    min-width: 0;
+  }
+
+  .logo-img {
+    display: block;
+    width: auto;
+    height: 46px;
+    max-width: 100%;
+    object-fit: contain;
+    transition: transform 0.3s ease;
+  }
+
+  .logo:hover .logo-img {
+    transform: scale(1.02);
   }
 
   .nav-links {
     display: flex;
-    gap: 2.2rem;
+    align-items: center;
+    gap: 2rem;
+    flex-shrink: 0;
   }
 
   .nav-links a {
@@ -56,6 +104,7 @@ const { currentPage = 'home' } = Astro.props;
     text-decoration: none;
     font-weight: 500;
     transition: color 0.3s;
+    white-space: nowrap;
   }
 
   .nav-links a:hover,
@@ -78,38 +127,80 @@ const { currentPage = 'home' } = Astro.props;
   .mobile-menu-btn {
     display: none;
     flex-direction: column;
+    justify-content: center;
     gap: 5px;
     background: none;
     border: none;
     cursor: pointer;
+    padding: 6px;
+    flex-shrink: 0;
   }
 
   .mobile-menu-btn span {
     width: 28px;
     height: 3px;
     background: #006666;
-    transition: all 0.3s;
+    border-radius: 2px;
+    transition: all 0.3s ease;
   }
 
-  /* Мобильное меню */
+  /* Мобильное меню (по умолчанию скрыто) */
   .mobile-menu {
     display: none;
     flex-direction: column;
     background: white;
-    padding: 1.5rem 2rem;
+    padding: 0.5rem 2rem 1.5rem;
     border-top: 1px solid #eee;
   }
 
+  .mobile-menu.active {
+    display: flex;
+  }
+
   .mobile-menu a {
-    padding: 1rem 0;
+    padding: 0.9rem 0;
     color: #333;
     text-decoration: none;
     font-size: 1.1rem;
+    font-weight: 500;
     border-bottom: 1px solid #f0f0f0;
   }
 
-  /* Адаптивность */
+  .mobile-menu a:last-child {
+    border-bottom: none;
+  }
+
+  .mobile-menu a.active {
+    color: #00b7b7;
+    font-weight: 600;
+  }
+
+  /* Планшеты и небольшие ноутбуки */
+  @media (max-width: 1024px) {
+    .nav-container {
+      padding: 0 1.25rem;
+    }
+
+    .logo-img {
+      height: 38px;
+    }
+
+    .nav-links {
+      gap: 1.2rem;
+      font-size: 0.95rem;
+    }
+  }
+
+  /* Мобильный режим (включается гамбургер) */
   @media (max-width: 868px) {
+    .main-nav {
+      padding-top: 10px;
+    }
+
+    .nav-container {
+      height: 66px;
+    }
+
     .nav-links {
       display: none;
     }
@@ -118,32 +209,53 @@ const { currentPage = 'home' } = Astro.props;
       display: flex;
     }
 
+    .logo-img {
+      height: 36px;
+    }
+  }
+
+  /* Узкие экраны телефонов */
+  @media (max-width: 480px) {
+    .nav-container {
+      padding: 0 1rem;
+      height: 60px;
+    }
+
+    .logo-img {
+      height: 28px;
+      max-width: 230px;
+    }
+
     .mobile-menu {
-      display: flex;
+      padding: 0.5rem 1.25rem 1.25rem;
     }
   }
 </style>
 
 <script>
-  // Простая логика открытия/закрытия мобильного меню
-  const menuBtn = document.querySelector('.mobile-menu-btn');
-  const mobileMenu = document.querySelector('.mobile-menu');
+  function initMobileMenu() {
+    const menuBtn = document.querySelector('.mobile-menu-btn') as HTMLButtonElement | null;
+    const mobileMenu = document.querySelector('.mobile-menu') as HTMLElement | null;
 
-  if (menuBtn && mobileMenu) {
-    menuBtn.addEventListener('click', () => {
-      mobileMenu.classList.toggle('active');
+    if (!menuBtn || !mobileMenu) return;
+
+    menuBtn.onclick = () => {
+      const isOpen = mobileMenu.classList.toggle('active');
+      menuBtn.setAttribute('aria-expanded', String(isOpen));
       
-      // Анимация гамбургера
       const spans = menuBtn.querySelectorAll('span');
-      if (mobileMenu.classList.contains('active')) {
+      if (isOpen && spans.length === 3) {
         spans[0].style.transform = 'rotate(45deg) translate(6px, 6px)';
         spans[1].style.opacity = '0';
         spans[2].style.transform = 'rotate(-45deg) translate(5px, -5px)';
-      } else {
+      } else if (spans.length === 3) {
         spans[0].style.transform = 'none';
         spans[1].style.opacity = '1';
         spans[2].style.transform = 'none';
       }
-    });
+    };
   }
+
+  initMobileMenu();
+  document.addEventListener('astro:page-load', initMobileMenu);
 </script>
