@@ -1,209 +1,222 @@
+---
 import PageLayout from '../layouts/PageLayout.astro';
 ---
 
 <PageLayout 
   title="Lappeenranta | Saimaan Helmi" 
-  description="Lappeenranta – kaunis Saimaan rantakaupunki, linnoitus, satama ja upeat järvimaisemat">
-  
-  <!-- Hero -->
-  <div class="hero">
-    <div class="hero-overlay"></div>
-    <div class="hero-content">
-      <h1>Lappeenranta</h1>
-      <p class="lead">Saimaan kaunein rantakaupunki</p>
-      <p class="sublead">Historiallinen linnoitus, upea satama ja unohtumattomat järvimaisemat</p>
-    </div>
+  description="Lappeenranta – kaunis Saimaan rantakaupunki, linnoitus, satama ja upeat järvimaisemat"
+  image="/images/blog/lappeenranta.jpg"
+>
+  <div class="lpr-page">
+    <!-- Hero -->
+    <header class="lpr-hero">
+      <div class="lpr-hero-overlay"></div>
+      <div class="lpr-hero-content">
+        <span class="lpr-badge">Etelä-Karjala • Saimaa</span>
+        <h1>Lappeenranta</h1>
+        <p class="lpr-lead">Saimaan kaunein rantakaupunki</p>
+        <p class="lpr-sublead">Historiallinen linnoitus, upea satama ja unohtumattomat järvimaisemat</p>
+      </div>
+    </header>
+
+    <!-- Intro -->
+    <section class="lpr-section lpr-intro">
+      <div class="lpr-container">
+        <div class="lpr-intro-card">
+          <h2 class="lpr-section-title">Tervetuloa Lappeenrantaan</h2>
+          <p class="lpr-intro-text">
+            Lappeenranta on yksi Suomen viehättävimmistä kaupungeista Saimaan rannalla. 
+            Kaupunki yhdistää kauniin luonnon, historiallisen linnoituksen, vilkkaan sataman 
+            ja modernin kaupunkielämän. Se on täydellinen kohde sekä rentoutumiseen että aktiivisempaan lomaan.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Вкладки: выходные + зима -->
+    <section class="lpr-section lpr-tabs-section">
+      <div class="lpr-container">
+        
+        <!-- Переключатель вкладок -->
+        <div class="lpr-tabs-header">
+          <div class="lpr-tabs-nav" role="tablist">
+            <button type="button" class="lpr-tab-btn active" data-tab="weekend" role="tab" aria-selected="true">
+              <span class="lpr-tab-icon">☀️</span>
+              <span>Viikonloppu Lappeenrannassa</span>
+            </button>
+            <button type="button" class="lpr-tab-btn" data-tab="winter" role="tab" aria-selected="false">
+              <span class="lpr-tab-icon">❄️</span>
+              <span>Lappeenranta talvella</span>
+            </button>
+          </div>
+        </div>
+
+        <div class="lpr-tabs-box">
+          <!-- Вкладка 1: Выходные -->
+          <div class="lpr-tab-content active" id="weekend" role="tabpanel">
+            <div class="lpr-tab-hero-text">
+              <h2>Vietä unohtumaton viikonloppu Lappeenrannassa</h2>
+              <p>
+                Lappeenranta, Saimaan kaunein rantakaupunki, on täydellinen kohde rentouttavalle 
+                ja monipuoliselle viikonlopulle. Olitpa sitten aktiivinen liikkuja tai rentoutumisen 
+                etsijä, täältä löytyy juuri sinulle sopivaa ohjelmaa.
+              </p>
+            </div>
+
+            <div class="lpr-story-grid">
+              <div class="lpr-story-block">
+                <span class="lpr-time-tag">01 • Aamupäivä</span>
+                <h3>Liikettä ja historian havinaa</h3>
+                <p>
+                  Aloita päivä aktiivisesti. Kävele tai pyöräile Saimaan rannoilla, hengitä raikasta 
+                  ilmaa ja anna maiseman herättää aistit. Tämän jälkeen suuntaa kohti linnoitusta – 
+                  paikkaa, jossa aika tuntuu pysähtyvän.
+                </p>
+                <p>
+                  Linnoituksen kivimuurit, vanhat rakennukset ja kapeat kujat kertovat vuosisatojen 
+                  tarinaa. Täällä voit aistia historian läheisyyden: sotilaiden askeleet, kauppiaiden 
+                  äänet ja elämän, joka on jatkunut täällä sukupolvesta toiseen. Kävele hitaasti, 
+                  pysähdy katsomaan näkymiä Saimaalle ja anna menneisyyden koskettaa nykyhetkeä.
+                </p>
+              </div>
+
+              <div class="lpr-story-block">
+                <span class="lpr-time-tag">02 • Iltapäivä</span>
+                <h3>Sataman rauha ja auringonlasku</h3>
+                <p>
+                  Kun päivä kääntyy iltaan, on aika hidastaa. Suuntaa satamaan. Istu terassille 
+                  tai kahvilaan, tilaa kuppi tuoretta, aromikasta kahvia ja anna itsellesi lupa vain olla.
+                </p>
+                <p>
+                  Satamassa kuuluu usein elävää musiikkia, naurua ja hiljaista keskustelua. 
+                  Kun aurinko alkaa laskea Saimaan taakse, valo pehmenee ja maisema muuttuu kultaiseksi. 
+                  Tämä hetki – kahvi, musiikki ja auringonlasku – on monelle viikonlopun kaunein osa.
+                </p>
+              </div>
+            </div>
+
+            <div class="lpr-quote-banner">
+              <p>Lappeenranta ei vaadi kiirettä. Se kutsuu kokemaan, aistimaan ja muistamaan.</p>
+            </div>
+          </div>
+
+          <!-- Вкладка 2: Зима -->
+          <div class="lpr-tab-content" id="winter" role="tabpanel">
+            <div class="lpr-tab-hero-text">
+              <h2>Lappeenranta talvella</h2>
+              <p>
+                Kun lumi peittää Etelä-Karjalan ja Saimaa jäätyy, Lappeenranta muuttuu. 
+                Kesän vilkas satama rauhoittuu, linnoituksen kivimuurit peittyvät valkoiseen peittoon 
+                ja kaupunki saa aivan uuden, lähes unenomaisen tunnelman.
+              </p>
+            </div>
+
+            <div class="lpr-winter-grid">
+              <div class="lpr-winter-card">
+                <h3>⛸️ Kävele jäällä – Saimaan monikäyttöreitti</h3>
+                <p>
+                  Jään kantaessa satamasta avataan reitti, jota pitkin voi kävellä, juosta tai pyöräillä. 
+                  Kymmenen kilometrin mittainen reitti vie avaraan maisemaan, jossa horisontti katoaa 
+                  lumen ja taivaan rajaan. Aamu- tai iltahämärässä kokemus on erityisen vaikuttava.
+                </p>
+              </div>
+
+              <div class="lpr-winter-card">
+                <h3>🎿 Hiihtäen järvelle tai metsiin</h3>
+                <p>
+                  Lappeenrannassa riittää latuja: Pappilanniemi, Lauritsala, Huhtiniemi ja lentokentän 
+                  ympäristö tarjoavat sekä helppoja että pidempiä reittejä. Jään salliessa voi hiihtää 
+                  myös suoraan satamasta Karhusaareen tai Mikonsaareen. Hiljaisuus, suksen suhina ja 
+                  talvinen Saimaa – siinä on jotain hyvin suomalaista.
+                </p>
+              </div>
+
+              <div class="lpr-winter-card">
+                <h3>🧖 Avantouinti ja sauna</h3>
+                <p>
+                  Jos etsit aitoa talvielämystä, kokeile avantouintia Myllysaaressa. Lämmitä itsesi saunassa, 
+                  astu kylmään veteen ja palaa takaisin lämpöön. Tunne on monille pysäyttävä – ja lopulta palkitseva.
+                </p>
+              </div>
+
+              <div class="lpr-winter-card">
+                <h3>🏰 Linnoitus lumessa</h3>
+                <p>
+                  Linnoituksen alue on talvella erityisen kaunis. Kävele vanhan kaupungin kujilla, 
+                  ihaile ortodoksista kirkkoa ja Etelä-Karjalan museota. Lumisilla rinteillä näkyy usein 
+                  perheitä pulkkamäessä. Jouluisin alueella on myös tunnelmalliset markkinat.
+                </p>
+              </div>
+
+              <div class="lpr-winter-card lpr-winter-card-wide">
+                <h3>⛄ Talvisatama – tekemistä koko perheelle</h3>
+                <p>
+                  Tammikuun lopusta maaliskuuhun satamassa toimii Talvisatama. Siellä on lumiliukumäki, 
+                  napakelkkaa, teemapäiviä ja iltatulia. Paikka sopii erinomaisesti sekä lapsiperheille 
+                  että niille, jotka haluavat vain istahtaa lämpimän juoman ääreen.
+                </p>
+              </div>
+            </div>
+
+            <div class="lpr-winter-tip">
+              <div class="lpr-tip-icon">✨</div>
+              <div>
+                <strong>Vinkki viikonlopuksi:</strong> 
+                Aloita aamu hiihtolenkillä tai kävelyllä jäällä, vietä iltapäivä linnoituksessa 
+                ja päätä päivä saunaan ja hyvään ruokaan. Näin Lappeenranta näyttää talvisen parhaimman puolensa.
+              </div>
+            </div>
+
+            <div class="lpr-quote-banner">
+              <p>Lappeenranta talvella ei huuda – se kutsuu hiljaa. Ja juuri siksi se jää mieleen.</p>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- Фотогалерея достопримечательностей (Nähtävyydet) -->
+    <section class="lpr-section lpr-attractions">
+      <div class="lpr-container">
+        <div class="lpr-gallery-header">
+          <span class="lpr-gallery-subtitle">Koe & Ihastu</span>
+          <h2 class="lpr-section-title">Suositut nähtävyydet</h2>
+        </div>
+        
+        <div class="lpr-gallery-grid">
+          <article class="lpr-gallery-card">
+            <img src="/images/blog/church.jpg" alt="Lappeenrannan linnoitus ja kirkko" loading="lazy" />
+            <div class="lpr-gallery-overlay">
+              <span class="lpr-card-tag">Historia & Kulttuuri</span>
+              <h3>Linnoitus</h3>
+              <p>Historiallinen vanha kaupunki, museot ja upeat näkymät Saimaalle.</p>
+            </div>
+          </article>
+
+          <article class="lpr-gallery-card">
+            <img src="/images/blog/Lpr.jpg" alt="Lappeenrannan satama" loading="lazy" />
+            <div class="lpr-gallery-overlay">
+              <span class="lpr-card-tag">Kaupunki & Risteilyt</span>
+              <h3>Satama</h3>
+              <p>Elävä satama-alue, risteilyt kesällä ja tunnelmallinen talvisatama talvella.</p>
+            </div>
+          </article>
+
+          <article class="lpr-gallery-card">
+            <img src="/images/blog/saimaa.jpg" alt="Saimaan järvimaisema" loading="lazy" />
+            <div class="lpr-gallery-overlay">
+              <span class="lpr-card-tag">Luonto & Elämykset</span>
+              <h3>Saimaa</h3>
+              <p>Suomen suurin järvi – uimista, retkeilyä, hiihtoa ja jäällä kävelyä.</p>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
   </div>
-
-  <!-- Intro -->
-  <section class="section content-section">
-    <div class="container">
-      <div class="article-box">
-        <h2 class="section-title">Tervetuloa Lappeenrantaan</h2>
-        <p class="intro-text">
-          Lappeenranta on yksi Suomen viehättävimmistä kaupungeista Saimaan rannalla. 
-          Kaupunki yhdistää kauniin luonnon, historiallisen linnoituksen, vilkkaan sataman 
-          ja modernin kaupunkielämän. Se on täydellinen kohde sekä rentoutumiseen että aktiivisempaan lomaan.
-        </p>
-      </div>
-    </div>
-  </section>
-
-  <!-- Вкладки: выходные + зима -->
-  <section class="section tabs-section">
-    <div class="container">
-      <div class="tabs-box">
-
-        <div class="tabs-nav">
-          <button class="tab-btn active" data-tab="weekend">
-            <span class="tab-icon">☀️</span>
-            Viikonloppu Lappeenrannassa
-          </button>
-          <button class="tab-btn" data-tab="winter">
-            <span class="tab-icon">❄️</span>
-            Lappeenranta talvella
-          </button>
-        </div>
-
-        <!-- Вкладка 1: Выходные -->
-        <div class="tab-content active" id="weekend">
-          <h2>Vietä unohtumaton viikonloppu Lappeenrannassa</h2>
-          <p>
-            Lappeenranta, Saimaan kaunein rantakaupunki, on täydellinen kohde rentouttavalle 
-            ja monipuoliselle viikonlopulle. Olitpa sitten aktiivinen liikkuja tai rentoutumisen 
-            etsijä, täältä löytyy juuri sinulle sopivaa ohjelmaa.
-          </p>
-
-          <h3>Aamupäivä: Liikettä ja historian havinaa</h3>
-          <p>
-            Aloita päivä aktiivisesti. Kävele tai pyöräile Saimaan rannoilla, hengitä raikasta 
-            ilmaa ja anna maiseman herättää aistit. Tämän jälkeen suuntaa kohti linnoitusta – 
-            paikkaa, jossa aika tuntuu pysähtyvän.
-          </p>
-          <p>
-            Linnoituksen kivimuurit, vanhat rakennukset ja kapeat kujat kertovat vuosisatojen 
-            tarinaa. Täällä voit aistia historian läheisyyden: sotilaiden askeleet, kauppiaiden 
-            äänet ja elämän, joka on jatkunut täällä sukupolvesta toiseen. Kävele hitaasti, 
-            pysähdy katsomaan näkymiä Saimaalle ja anna menneisyyden koskettaa nykyhetkeä.
-          </p>
-
-          <h3>Iltapäivä: Sataman rauha ja auringonlasku</h3>
-          <p>
-            Kun päivä kääntyy iltaan, on aika hidastaa. Suuntaa satamaan. Istu terassille 
-            tai kahvilaan, tilaa kuppi tuoretta, aromikasta kahvia ja anna itsellesi lupa vain olla.
-          </p>
-          <p>
-            Satamassa kuuluu usein elävää musiikkia, naurua ja hiljaista keskustelua. 
-            Kun aurinko alkaa laskea Saimaan taakse, valo pehmenee ja maisema muuttuu kultaiseksi. 
-            Tämä hetki – kahvi, musiikki ja auringonlasku – on monelle viikonlopun kaunein osa.
-          </p>
-          <p class="closing">
-            Lappeenranta ei vaadi kiirettä. Se kutsuu kokemaan, aistimaan ja muistamaan.
-          </p>
-        </div>
-
-        <!-- Вкладка 2: Зима -->
-        <div class="tab-content" id="winter">
-          <h2>Lappeenranta talvella</h2>
-          <p>
-            Kun lumi peittää Etelä-Karjalan ja Saimaa jäätyy, Lappeenranta muuttuu. 
-            Kesän vilkas satama rauhoittuu, linnoituksen kivimuurit peittyvät valkoiseen peittoon 
-            ja kaupunki saa aivan uuden, lähes unenomaisen tunnelman.
-          </p>
-
-          <h3>Kävele jäällä – Saimaan monikäyttöreitti</h3>
-          <p>
-            Jään kantaessa satamasta avataan reitti, jota pitkin voi kävellä, juosta tai pyöräillä. 
-            Kymmenen kilometrin mittainen reitti vie avaraan maisemaan, jossa horisontti katoaa 
-            lumen ja taivaan rajaan. Aamu- tai iltahämärässä kokemus on erityisen vaikuttava.
-          </p>
-
-          <h3>Hiihtäen järvelle tai metsiin</h3>
-          <p>
-            Lappeenrannassa riittää latuja: Pappilanniemi, Lauritsala, Huhtiniemi ja lentokentän 
-            ympäristö tarjoavat sekä helppoja että pidempiä reittejä. Jään salliessa voi hiihtää 
-            myös suoraan satamasta Karhusaareen tai Mikonsaareen. Hiljaisuus, suksen suhina ja 
-            talvinen Saimaa – siinä on jotain hyvin suomalaista.
-          </p>
-
-          <h3>Avantouinti ja sauna</h3>
-          <p>
-            Jos etsit aitoa talvielämystä, kokeile avantouintia Myllysaaressa. Lämmitä itsesi saunassa, 
-            astu kylmään veteen ja palaa takaisin lämpöön. Tunne on monille pysäyttävä – ja lopulta palkitseva.
-          </p>
-
-          <h3>Linnoitus lumessa</h3>
-          <p>
-            Linnoituksen alue on talvella erityisen kaunis. Kävele vanhan kaupungin kujilla, 
-            ihaile ortodoksista kirkkoa ja Etelä-Karjalan museota. Lumisilla rinteillä näkyy usein 
-            perheitä pulkkamäessä. Jouluisin alueella on myös tunnelmalliset markkinat.
-          </p>
-
-          <h3>Talvisatama – tekemistä koko perheelle</h3>
-          <p>
-            Tammikuun lopusta maaliskuuhun satamassa toimii Talvisatama. Siellä on lumiliukumäki, 
-            napakelkkaa, teemapäiviä ja iltatulia. Paikka sopii erinomaisesti sekä lapsiperheille 
-            että niille, jotka haluavat vain istahtaa lämpimän juoman ääreen.
-          </p>
-
-          <div class="winter-tip">
-            <strong>Vinkki viikonlopuksi:</strong> 
-            Aloita aamu hiihtolenkillä tai kävelyllä jäällä, vietä iltapäivä linnoituksessa 
-            ja päätä päivä saunaan ja hyvään ruokaan. Näin Lappeenranta näyttää talvisen parhaimman puolensa.
-          </div>
-
-          <p class="closing">
-            Lappeenranta talvella ei huuda – se kutsuu hiljaa. Ja juuri siksi se jää mieleen.
-          </p>
-        </div>
-
-      </div>
-    </div>
-  </section>
-
-  <!-- Nähtävyydet -->
-  <section class="section attractions">
-    <div class="container">
-      <h2 class="section-title">Suositut nähtävyydet</h2>
-      
-      <div class="cards-grid">
-        <div class="card">
-          <img src="/images/blog/church.jpg" alt="Linnoitus" loading="lazy">
-          <div class="card-content">
-            <h3>Linnoitus</h3>
-            <p>Historiallinen vanha kaupunki, museot ja upeat näkymät Saimaalle.</p>
-          </div>
-        </div>
-
-        <div class="card">
-          <img src="/images/blog/Lpr.jpg" alt="Satama" loading="lazy">
-          <div class="card-content">
-            <h3>Satama</h3>
-            <p>Elävä satama-alue, risteilyt kesällä ja tunnelmallinen talvisatama talvella.</p>
-          </div>
-        </div>
-
-        <div class="card">
-          <img src="/images/blog/saimaa.jpg" alt="Saimaa" loading="lazy">
-          <div class="card-content">
-            <h3>Saimaa</h3>
-            <p>Suomen suurin järvi – uimista, retkeilyä, hiihtoa ja jäällä kävelyä.</p>
-          </div>
-        </div>
-      </div>
-    </div>
-  </section>
-
 </PageLayout>
 
 <script>
-  const tabButtons = document.querySelectorAll('.tab-btn');
-  const tabContents = document.querySelectorAll('.tab-content');
-
-  tabButtons.forEach(btn => {
-    btn.addEventListener('click', () => {
-      const tabId = btn.dataset.tab;
-      const current = document.querySelector('.tab-content.active');
-      const next = document.getElementById(tabId);
-
-      if (!next || current === next) return;
-
-      tabButtons.forEach(b => b.classList.remove('active'));
-      btn.classList.add('active');
-
-      current.classList.add('fade-out');
-
-      setTimeout(() => {
-        current.classList.remove('active', 'fade-out');
-        next.classList.add('active', 'fade-in');
-
-        setTimeout(() => {
-          next.classList.remove('fade-in');
-        }, 400);
-      }, 220);
-    });
-  });
-</script>
-
-<style>
-  .hero {
+  function initLappeenrantaTabs() {
+    const tabButtons = document.querySelectorAll('.lpr-tab-btn');
