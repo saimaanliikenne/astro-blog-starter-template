@@ -4,60 +4,136 @@ import PageLayout from '../layouts/PageLayout.astro';
 
 <PageLayout 
   title="Imatra | Kaunis Etelä-Karjala" 
-  description="Imatra – kuuluisa Imatrankoski, upea luonto ja rentouttava loma">
+  description="Imatra – Suomen matkailun syntypaikka, Imatrankoski, Valtionhotelli ja luonnonvoimat">
   
   <!-- Hero -->
   <div class="hero">
     <div class="hero-overlay"></div>
     <div class="hero-content">
+      <p class="hero-badge">Suomen matkailun syntypaikka</p>
       <h1>Imatra</h1>
       <p class="lead">Voimakas koski, upea luonto ja rentouttava loma</p>
-      <a href="#attractions" class="cta-button">Lue lisää kohteista ↓</a>
+      <a href="#elamykset" class="cta-button">Lue lisää kohteista ↓</a>
     </div>
   </div>
 
-  <!-- Intro + Article -->
+  <!-- Tervetuloa -->
   <section class="section content-section">
     <div class="container">
-      <div class="article-box">
+      <div class="welcome-box">
+        <h2 class="section-title">Imatra – luonnonvoimien näyttämö</h2>
+        <p class="welcome-lead">
+          Imatra on kaupunki, jossa Suomen vanhin matkailuhistoria, kesytetty luonnonvoima 
+          ja satumainen linna-arkkitehtuuri kohtaavat tavalla, jota ei koe missään muualla maassa. 
+          Vuoksen kuohujen ja Saimaan rantojen äärellä sijaitseva Imatra tarjoaa jokaiselle 
+          sukupolvelle elämyksiä, joita ei löydy toisesta suomalaisesta kaupungista.
+        </p>
+      </div>
+    </div>
+  </section>
 
+  <!-- Ainutlaatuiset elämykset -->
+  <section id="elamykset" class="section unique-section">
+    <div class="container">
+      <h2 class="section-title">Ainutlaatuisia elämyksiä Imatralla</h2>
+
+      <div class="unique-list">
+
+        <!-- 1. Imatrankoski -->
+        <article class="unique-card">
+          <div class="unique-num">1</div>
+          <div class="unique-body">
+            <h3>Imatrankoski – Suomen vanhin nähtävyys ja ainutlaatuinen koskinäytös</h3>
+            <p>
+              Imatrankoski on paikka, josta koko Suomen matkailuhistoria sai alkunsa jo vuonna 1772, 
+              kun keisarinna Katariina Suuri saapui ihailemaan sen kuohuja. Nykyään pato- ja 
+              voimalaitoskäytössä oleva koski tarjoaa elämyksen, jollaista ei ole muualla: kesäisin 
+              ja juhlapäivinä padon luukut avataan, ja vapaaksi päästetty vesimassa syöksyy uomaan 
+              Sibeliuksen ja suomalaisen musiikin tahdissa.
+            </p>
+            <div class="unique-tags">
+              <span class="tag">Kaikenikäisille</span>
+              <p>
+                Esteettömät näköalatasanteet ja kosken ylittävä silta tekevät näytöksestä helpon 
+                ja vaikuttavan kokemuksen niin isovanhemmille kuin perheen pienimmillekin.
+              </p>
+            </div>
+            <div class="unique-tags">
+              <span class="tag special">Erityistä</span>
+              <p>
+                Kosken partaalla sijaitseva Kruununpuisto on Suomen vanhin luonnonpuisto, 
+                jonka kallioihin 1800-luvun kuninkaalliset ja matkailijat kaiversivat nimikirjoituksiaan.
+              </p>
+            </div>
+          </div>
+        </article>
+
+        <!-- 2. Valtionhotelli -->
+        <article class="unique-card">
+          <div class="unique-num">2</div>
+          <div class="unique-body">
+            <h3>Imatran Valtionhotelli – ainoa jugendlinna kosken partaalla</h3>
+            <p>
+              Heti kosken reunalla kohoava Imatran Valtionhotelli on Suomen ainoa keskiaikaista 
+              linnaa muistuttava jugendhotelli, joka on rakennettu suoraan luonnonnähtävyyden äärelle. 
+              Vuonna 1903 valmistunut rakennus on äänestetty useasti Suomen kauneimmaksi rakennukseksi.
+            </p>
+            <div class="unique-tags">
+              <span class="tag">Tunnelmaa kaikille</span>
+              <p>
+                Lapset voivat kuvitella astuvansa satulinnaan, kun taas aikuiset nauttivat 
+                historiallisesta miljööstä, kylpyläpalveluista ja upeista koskinäkymistä.
+              </p>
+            </div>
+          </div>
+        </article>
+
+        <!-- 3. Kolmen Ristin Kirkko -->
+        <article class="unique-card">
+          <div class="unique-num">3</div>
+          <div class="unique-body">
+            <h3>Kolmen Ristin Kirkko – Alvar Aallon ainutlaatuinen mestariteos</h3>
+            <p>
+              Arkkitehti Alvar Aallon suunnittelema Kolmen Ristin Kirkko Vuoksenniskalla on 
+              maailmankuulu modernin arkkitehtuurin helmi, jollaista ei ole toista. 
+              Kirkon 103 ikkunasta vain kaksi on samanlaisia, ja sen liukuovet mahdollistavat 
+              tilan jakamisen kolmeen osaan.
+            </p>
+          </div>
+        </article>
+
+        <!-- 4. Kalastus & luonto -->
+        <article class="unique-card">
+          <div class="unique-num">4</div>
+          <div class="unique-body">
+            <h3>Kalastusta ja luontoa keskellä kaupunkia</h3>
+            <p>
+              Imatran halki virtaava Vuoksi on Euroopan harvoja suuria jokia, joka ei jäädy 
+              edes kovimmilla talvipakkasilla. Keskellä kaupunkia sijaitseva Vuoksen Kalastuspuisto 
+              tarjoaa koko perheelle mahdollisuuden lohenongintaan, melontaan ja perinteiseen 
+              saunomiseen aivan jokirannassa.
+            </p>
+          </div>
+        </article>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- Kutsu kylään -->
+  <section class="section invite-section">
+    <div class="container">
+      <div class="invite-box">
         <h2 class="section-title">Tervetuloa Imatralle</h2>
-        
-        <p class="intro-text">
-          Imatra on yksi Etelä-Karjalan helmistä, tunnettu erityisesti upeasta Imatrankoskesta. 
-          Kaupunki tarjoaa ainutlaatuista yhdistelmää luontoa, historiaa ja modernia hyvinvointia.
+        <p class="invite-text">
+          Koe ainutlaatuinen elämys Saimaan ja Vuoksen äärellä! Tule paikkaan, johon matkailijat 
+          ovat ihastuneet jo yli 250 vuoden ajan. Saavuitpa läheltä tai toiselta puolelta maapalloa, 
+          Imatra toivottaa sinut tervetulleeksi lämpimällä karjalaisella vieraanvaraisuudella.
         </p>
-
-        <h3 class="subsection-title">Imatrankoski – Luonnon voima</h3>
-        <p>
-          Imatrankoski on yksi Suomen tunnetuimmista luonnonnähtävyyksistä. 
-          Vuosisatojen ajan se on houkutellut matkailijoita ympäri maailmaa voimallaan ja kauneudellaan.
+        <p class="invite-text">
+          Täällä lapset löytävät satulinnoja ja luontopolkuja, aikuiset kulttuuria ja rentoutumista, 
+          ja varttuneemmat matkailijat kiireetöntä tunnelmaa sekä helppokulkuisia maisemareittejä.
         </p>
-
-        <div class="article-image">
-          <img src="/images/blog/imatrankoski.jpg" alt="Imatrankoski" loading="lazy">
-        </div>
-
-        <h3 class="subsection-title">Imatran Kylpylä ja rentoutuminen</h3>
-        <p>
-          Moderni kylpylähotelli tarjoaa laadukkaita hoitoja, vesipuiston ja rentouttavia elämyksiä 
-          Saimaan kauniissa maisemissa.
-        </p>
-
-        <h3 class="subsection-title">Karjalan luonto ja retkeilyreitit</h3>
-        <p>
-          Imatran ympäristössä on upeita luontopolkuja, järviä ja metsäalueita. 
-          Alue sopii erinomaisesti sekä lyhyille kävelyille että pidemmille retkille.
-        </p>
-
-        <h3 class="subsection-title">Vinkkejä vierailuun</h3>
-        <ul class="tips-list">
-          <li>Käy katsomassa koskinäytöstä kesällä</li>
-          <li>Vieraile Kruununpuistossa ja Koski-Lahdessa</li>
-          <li>Maista paikallisia herkkuja Imatran ravintoloissa</li>
-          <li>Varaa majoitus kylpylässä etukäteen kesällä</li>
-        </ul>
-
       </div>
     </div>
   </section>
@@ -77,7 +153,7 @@ import PageLayout from '../layouts/PageLayout.astro';
         </div>
 
         <div class="card">
-          <img src="/images/blog/imatraspa.jpg"  alt="Imatran Kylpylä" loading="lazy">
+          <img src="/images/blog/imatraspa.jpg" alt="Imatran Kylpylä" loading="lazy">
           <div class="card-content">
             <h3>Imatran Kylpylä</h3>
             <p>Moderni kylpylähotelli, jossa rentoutuminen, vesipuisto ja laadukkaat hoidot.</p>
@@ -85,7 +161,7 @@ import PageLayout from '../layouts/PageLayout.astro';
         </div>
 
         <div class="card">
-          <img src="/images/blog/karelia.jpg"  alt="Karjalan luonto" loading="lazy">
+          <img src="/images/blog/karelia.jpg" alt="Karjalan luonto" loading="lazy">
           <div class="card-content">
             <h3>Karjalan luonto</h3>
             <p>Kauniit retkeilyreitit, järvet ja metsät ympärillä. Täydellinen luontoharrastajille.</p>
@@ -95,7 +171,7 @@ import PageLayout from '../layouts/PageLayout.astro';
     </div>
   </section>
 
-  <!-- Виджет отелей Иматры -->
+  <!-- Виджет отелей -->
   <section class="section widget-section">
     <div class="container">
       <h2 class="section-title">Etsi majoitusta Imatralla</h2>
@@ -113,14 +189,15 @@ import PageLayout from '../layouts/PageLayout.astro';
 </PageLayout>
 
 <style>
+  /* ===== Hero ===== */
   .hero {
-    height: 90vh;
-    min-height: 650px;
+    height: min(90vh, 820px);
+    min-height: 480px;
     background: url('/images/blog/imatrankoski.jpg') center/cover no-repeat;
     display: flex;
     align-items: center;
     justify-content: center;
-    color: white;
+    color: #E6E6FA;
     text-align: center;
     position: relative;
   }
@@ -128,29 +205,62 @@ import PageLayout from '../layouts/PageLayout.astro';
   .hero-overlay {
     position: absolute;
     inset: 0;
-    background: linear-gradient(to bottom, rgba(0,80,90,0.35), rgba(0,50,70,0.75));
+    background: linear-gradient(
+      160deg,
+      rgba(0, 55, 70, 0.4) 0%,
+      rgba(0, 40, 65, 0.72) 55%,
+      rgba(15, 30, 50, 0.85) 100%
+    );
+  }
+
+  .hero-content {
+    position: relative;
+    z-index: 2;
+    padding: 0 1.25rem;
+    max-width: 900px;
+  }
+
+  .hero-badge {
+    display: inline-block;
+    font-size: 0.85rem;
+    font-weight: 600;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: #7ef0e8;
+    margin-bottom: 1rem;
+    padding: 0.35rem 1rem;
+    border: 1px solid rgba(126, 240, 232, 0.45);
+    border-radius: 999px;
+    background: rgba(0, 80, 90, 0.25);
   }
 
   .hero-content h1 {
-    font-size: clamp(3.8rem, 9vw, 7rem);
+    font-size: clamp(3.4rem, 10vw, 6.8rem);
     font-weight: 800;
-    text-shadow: 0 4px 20px rgba(0,0,0,0.5);
+    line-height: 1.05;
+    margin: 0;
+    background: linear-gradient(135deg, #ffffff 0%, #E6E6FA 40%, #7ef0e8 100%);
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+    filter: drop-shadow(0 4px 24px rgba(0, 0, 0, 0.45));
   }
 
   .lead {
-    font-size: clamp(1.4rem, 4vw, 2.1rem);
-    margin: 1rem 0 2rem;
+    font-size: clamp(1.25rem, 3.5vw, 1.95rem);
+    margin: 1rem 0 1.75rem;
+    color: #E6E6FA;
   }
 
   .cta-button {
     display: inline-block;
-    padding: 1rem 2.4rem;
+    padding: 0.95rem 2.2rem;
     background: #00b7b7;
     color: white;
     border-radius: 50px;
     text-decoration: none;
     font-weight: 600;
-    transition: all 0.3s;
+    transition: all 0.3s ease;
   }
 
   .cta-button:hover {
@@ -158,142 +268,248 @@ import PageLayout from '../layouts/PageLayout.astro';
     transform: translateY(-3px);
   }
 
+  /* ===== Layout ===== */
   .section {
-    padding: 5rem 0;
+    padding: clamp(3.5rem, 6vw, 5.5rem) 0;
     background-color: #E6E6FA;
   }
 
   .container {
-    max-width: 1200px;
+    max-width: 1120px;
     margin: 0 auto;
-    padding: 0 1.5rem;
-  }
-
-  .article-box {
-    max-width: 820px;
-    margin: 0 auto;
-    background: white;
-    padding: 3.5rem 3rem;
-    border-radius: 24px;
-    box-shadow: 0 15px 40px rgba(0,0,0,0.1);
+    padding: 0 clamp(1rem, 3vw, 1.5rem);
   }
 
   .section-title {
     text-align: center;
-    font-size: 2.6rem;
-    margin-bottom: 2rem;
-    color: #1a2a2a;
+    font-size: clamp(1.85rem, 4.5vw, 2.5rem);
+    margin: 0 0 1.5rem;
+    font-weight: 800;
+    background: linear-gradient(120deg, #0d4f4f 0%, #00a8a0 50%, #1a6b6b 100%);
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
   }
 
-  .subsection-title {
-    font-size: 1.8rem;
-    margin: 2.8rem 0 1.2rem;
-    color: #006666;
-  }
-
-  .intro-text {
+  /* ===== Welcome ===== */
+  .welcome-box {
+    max-width: 820px;
+    margin: 0 auto;
+    background: #fff;
+    padding: clamp(2rem, 4vw, 3.25rem) clamp(1.4rem, 3.5vw, 3rem);
+    border-radius: 24px;
+    box-shadow: 0 16px 42px rgba(40, 30, 80, 0.08);
     text-align: center;
-    font-size: 1.2rem;
+  }
+
+  .welcome-lead {
+    font-size: clamp(1.02rem, 2.2vw, 1.12rem);
     line-height: 1.75;
-    margin-bottom: 2.5rem;
+    color: #444;
+    margin: 0;
   }
 
-  .article-image {
-    margin: 2.5rem 0;
-    border-radius: 18px;
-    overflow: hidden;
-    box-shadow: 0 10px 30px rgba(0,0,0,0.12);
+  /* ===== Unique cards ===== */
+  .unique-list {
+    display: flex;
+    flex-direction: column;
+    gap: 1.5rem;
+    max-width: 860px;
+    margin: 0 auto;
   }
 
-  .article-image img {
-    width: 100%;
-    height: auto;
-    display: block;
+  .unique-card {
+    display: grid;
+    grid-template-columns: auto 1fr;
+    gap: 1.25rem;
+    background: #fff;
+    border-radius: 22px;
+    padding: clamp(1.35rem, 3vw, 1.85rem);
+    box-shadow: 0 12px 32px rgba(40, 30, 80, 0.07);
+    border: 1px solid rgba(200, 230, 228, 0.6);
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
   }
 
-  .tips-list {
-    background: #f8f9f7;
-    padding: 1.8rem 2.2rem;
-    border-radius: 16px;
-    margin-top: 1.5rem;
+  .unique-card:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 18px 40px rgba(0, 90, 90, 0.1);
   }
 
-  .tips-list li {
-    margin: 0.9rem 0;
-    padding-left: 1.4rem;
-    position: relative;
+  .unique-num {
+    width: 48px;
+    height: 48px;
+    border-radius: 50%;
+    background: linear-gradient(145deg, #30d5c8, #0a8a82);
+    color: #fff;
+    font-weight: 800;
+    font-size: 1.25rem;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    box-shadow: 0 4px 14px rgba(0, 140, 130, 0.3);
   }
 
-  .tips-list li::before {
-    content: "→";
-    position: absolute;
-    left: 0;
-    color: #30d5c8;
+  .unique-body h3 {
+    font-size: clamp(1.1rem, 2.5vw, 1.3rem);
+    color: #0a6b66;
+    margin: 0 0 0.75rem;
+    line-height: 1.35;
   }
 
+  .unique-body p {
+    font-size: clamp(0.92rem, 2vw, 0.98rem);
+    line-height: 1.7;
+    color: #3d3d4a;
+    margin: 0 0 0.85rem;
+  }
+
+  .unique-tags {
+    margin-top: 0.65rem;
+  }
+
+  .unique-tags .tag {
+    display: inline-block;
+    font-size: 0.78rem;
+    font-weight: 700;
+    letter-spacing: 0.03em;
+    text-transform: uppercase;
+    color: #0a6b66;
+    background: rgba(48, 213, 200, 0.15);
+    padding: 0.28rem 0.75rem;
+    border-radius: 999px;
+    margin-bottom: 0.4rem;
+  }
+
+  .unique-tags .tag.special {
+    background: rgba(180, 155, 220, 0.2);
+    color: #5a4a7a;
+  }
+
+  .unique-tags p {
+    margin: 0.35rem 0 0;
+  }
+
+  /* ===== Invite ===== */
+  .invite-box {
+    max-width: 820px;
+    margin: 0 auto;
+    background: linear-gradient(165deg, #f0fbfb 0%, #e8f6f5 100%);
+    padding: clamp(2rem, 4vw, 3rem) clamp(1.4rem, 3.5vw, 2.8rem);
+    border-radius: 24px;
+    text-align: center;
+    border: 1px solid rgba(72, 180, 175, 0.25);
+    box-shadow: 0 12px 32px rgba(0, 90, 90, 0.08);
+  }
+
+  .invite-text {
+    font-size: clamp(1rem, 2.1vw, 1.08rem);
+    line-height: 1.75;
+    color: #3d5c5a;
+    margin: 0 0 1rem;
+  }
+
+  .invite-text:last-child {
+    margin-bottom: 0;
+  }
+
+  /* ===== Attraction cards ===== */
   .cards-grid {
     display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
-    gap: 2rem;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 1.5rem;
   }
 
   .card {
-    background: white;
+    background: #fff;
     border-radius: 18px;
     overflow: hidden;
-    box-shadow: 0 10px 30px rgba(0,0,0,0.1);
-    transition: transform 0.3s ease;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.09);
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
   }
 
   .card:hover {
-    transform: translateY(-10px);
+    transform: translateY(-8px);
+    box-shadow: 0 18px 40px rgba(0, 80, 80, 0.14);
   }
 
   .card img {
     width: 100%;
-    height: 230px;
+    height: 220px;
     object-fit: cover;
+    transition: transform 0.45s ease;
+  }
+
+  .card:hover img {
+    transform: scale(1.05);
   }
 
   .card-content {
-    padding: 1.6rem;
+    padding: 1.4rem 1.5rem 1.6rem;
   }
 
   .card h3 {
     color: #006666;
-    margin-bottom: 0.7rem;
+    margin: 0 0 0.55rem;
+    font-size: 1.25rem;
   }
 
-  /* Виджет */
+  .card p {
+    margin: 0;
+    font-size: 0.95rem;
+    line-height: 1.55;
+    color: #555;
+  }
+
+  /* ===== Widget ===== */
   .widget-subtitle {
     text-align: center;
-    font-size: 1.15rem;
+    font-size: 1.1rem;
     color: #555;
-    margin-bottom: 2.5rem;
+    margin: 0 0 2rem;
   }
 
   .tp-widget-wrapper {
     max-width: 900px;
     margin: 0 auto;
-    background: white;
+    background: #fff;
     padding: 2rem;
     border-radius: 20px;
-    box-shadow: 0 15px 45px rgba(0, 0, 0, 0.12);
+    box-shadow: 0 15px 45px rgba(0, 0, 0, 0.1);
   }
 
-  @media (max-width: 768px) {
-    .article-box {
-      padding: 2.5rem 1.5rem;
+  /* ===== Responsive ===== */
+  @media (max-width: 960px) {
+    .cards-grid {
+      grid-template-columns: 1fr;
+      max-width: 420px;
+      margin: 0 auto;
+    }
+  }
+
+  @media (max-width: 640px) {
+    .hero {
+      min-height: 420px;
+      height: 78vh;
     }
 
-    .hero {
-      height: 80vh;
-      min-height: 550px;
+    .unique-card {
+      grid-template-columns: 1fr;
+      gap: 0.85rem;
+    }
+
+    .unique-num {
+      width: 40px;
+      height: 40px;
+      font-size: 1.1rem;
     }
 
     .tp-widget-wrapper {
       padding: 1.2rem;
-      margin: 0 1rem;
+    }
+
+    .hero-badge {
+      font-size: 0.78rem;
     }
   }
 </style>
