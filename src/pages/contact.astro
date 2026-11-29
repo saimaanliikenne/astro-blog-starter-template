@@ -4,12 +4,13 @@ import PageLayout from '../layouts/PageLayout.astro';
 
 <PageLayout 
   title="Yhteystiedot | Matkatoimisto Saimaan Liikenne OY" 
-  description="Ota yhteyttä – Matkatoimisto Saimaan Liikenne OY">
+  description="Ota yhteyttä – Matkatoimisto Saimaan Liikenne OY, Lappeenranta">
   
   <!-- Hero -->
   <div class="hero">
     <div class="hero-overlay"></div>
     <div class="hero-content">
+      <p class="hero-badge">Olemme täällä sinua varten</p>
       <h1>Ota yhteyttä</h1>
       <p class="lead">Matkatoimisto Saimaan Liikenne OY</p>
     </div>
@@ -17,23 +18,30 @@ import PageLayout from '../layouts/PageLayout.astro';
 
   <section class="section contact-section">
     <div class="container">
+
+      <!-- Yhteystiedot -->
       <div class="contact-box">
-        
-        <h2 class="contact-title">Yhteystiedot</h2>
+        <h2 class="section-title">Yhteystiedot</h2>
+        <p class="contact-intro">
+          Ota rohkeasti yhteyttä – autamme mielellämme matkasuunnitelmissa, 
+          majoituksessa ja Etelä-Karjalan kohteissa.
+        </p>
 
         <div class="contact-grid">
           <div class="contact-item">
-            <div class="icon">📍</div>
+            <div class="contact-icon">📍</div>
             <div>
               <h3>Osoite</h3>
-              <p>Kauppakatu 40 B 27<br />
-                 53100 Lappeenranta<br />
-                 Finland</p>
+              <p>
+                Kauppakatu 40 B 27<br />
+                53100 Lappeenranta<br />
+                Finland
+              </p>
             </div>
           </div>
 
           <div class="contact-item">
-            <div class="icon">📞</div>
+            <div class="contact-icon">📞</div>
             <div>
               <h3>Puhelin</h3>
               <p><a href="tel:+358505568889">+358 50 556 8889</a></p>
@@ -41,7 +49,7 @@ import PageLayout from '../layouts/PageLayout.astro';
           </div>
 
           <div class="contact-item">
-            <div class="icon">✉️</div>
+            <div class="contact-icon">✉️</div>
             <div>
               <h3>Sähköposti</h3>
               <p><a href="mailto:info@saimaanliikenne.fi">info@saimaanliikenne.fi</a></p>
@@ -49,59 +57,63 @@ import PageLayout from '../layouts/PageLayout.astro';
           </div>
 
           <div class="contact-item">
-            <div class="icon">🕒</div>
+            <div class="contact-icon">🕒</div>
             <div>
               <h3>Aukioloajat</h3>
               <p>Ma–Pe: 10:00 – 18:00</p>
             </div>
           </div>
         </div>
+      </div>
 
-        <!-- Интерактивная карта (с учётом GDPR) -->
-        <div class="map-section">
-          <h3 class="map-title">Löydä meidät kartalta</h3>
-          <div class="map-container" id="map-wrapper">
-            <div class="map-placeholder" id="map-placeholder">
-              <p>Google Maps -kartta käyttää kolmannen osapuolen evästeitä.</p>
-              <button type="button" id="load-map-btn" class="btn-map">
-                Näytä kartta
-              </button>
-            </div>
+      <!-- Kartta -->
+      <div class="map-box">
+        <h2 class="section-title">Löydä meidät kartalta</h2>
+        <div class="map-container" id="map-wrapper">
+          <div class="map-placeholder" id="map-placeholder">
+            <p>Google Maps -kartta käyttää kolmannen osapuolen evästeitä.</p>
+            <button type="button" id="load-map-btn" class="btn-map">
+              Näytä kartta
+            </button>
           </div>
         </div>
+      </div>
 
-        <!-- Форма обратной связи с согласием на обработку данных -->
-        <div class="contact-form">
-          <h3>Lähetä viesti</h3>
-          <form id="contact-form" action="https://web3forms.com" method="POST">
-            <!-- Вставьте сюда бесплатный ключ с web3forms.com для info@saimaanliikenne.fi -->
-            <input type="hidden" name="access_key" value="YOUR_WEB3FORMS_ACCESS_KEY" />
-            <input type="hidden" name="subject" value="Uusi yhteydenotto – saimaanliikenne.fi" />
-            <input type="checkbox" name="botcheck" style="display: none;" />
+      <!-- Lomake -->
+      <div class="form-box">
+        <h2 class="section-title">Lähetä viesti</h2>
+        <p class="form-intro">
+          Täytä lomake, niin palaamme asiaan mahdollisimman pian.
+        </p>
 
+        <form id="contact-form" action="https://api.web3forms.com/submit" method="POST">
+          <input type="hidden" name="access_key" value="YOUR_WEB3FORMS_ACCESS_KEY" />
+          <input type="hidden" name="subject" value="Uusi yhteydenotto – saimaanliikenne.fi" />
+          <input type="checkbox" name="botcheck" class="botcheck" tabindex="-1" autocomplete="off" />
+
+          <div class="form-row">
             <input type="text" name="name" placeholder="Nimi *" required />
             <input type="email" name="email" placeholder="Sähköposti *" required />
-            <input type="tel" name="phone" placeholder="Puhelin" />
-            <textarea name="message" placeholder="Viesti *" rows="6" required></textarea>
-            
-            <!-- Согласие на обработку данных (GDPR) -->
-            <div class="consent">
-              <label>
-                <input type="checkbox" name="gdpr_consent" required />
-                <span>
-                  Hyväksyn henkilötietojeni käsittelyn 
-                  <a href="/tietosuojaseloste" target="_blank" rel="noopener noreferrer">tietosuojaselosteen</a> 
-                  mukaisesti. *
-                </span>
-              </label>
-            </div>
+          </div>
+          <input type="tel" name="phone" placeholder="Puhelin" />
+          <textarea name="message" placeholder="Viesti *" rows="6" required></textarea>
 
-            <button type="submit" id="submit-btn" class="btn-primary">Lähetä viesti</button>
-            <p id="form-status" class="form-status" role="status"></p>
-          </form>
-        </div>
+          <div class="consent">
+            <label>
+              <input type="checkbox" name="gdpr_consent" required />
+              <span>
+                Hyväksyn henkilötietojeni käsittelyn 
+                <a href="/tietosuojaseloste" target="_blank" rel="noopener noreferrer">tietosuojaselosteen</a> 
+                mukaisesti. *
+              </span>
+            </label>
+          </div>
 
+          <button type="submit" id="submit-btn" class="btn-primary">Lähetä viesti</button>
+          <p id="form-status" class="form-status" role="status"></p>
+        </form>
       </div>
+
     </div>
   </section>
 
@@ -109,7 +121,7 @@ import PageLayout from '../layouts/PageLayout.astro';
 
 <script>
   const MAP_EMBED_URL =
-    'https://google.com';
+    'https://www.google.com/maps?q=Kauppakatu+40,+53100+Lappeenranta,+Finland&output=embed';
 
   function renderGoogleMap() {
     const wrapper = document.getElementById('map-wrapper');
@@ -118,7 +130,7 @@ import PageLayout from '../layouts/PageLayout.astro';
     wrapper.innerHTML = `
       <iframe
         src="${MAP_EMBED_URL}"
-        title="Matkatoimisto Saimaan Liikenne OY - Kauppakatu 40, Lappeenranta"
+        title="Matkatoimisto Saimaan Liikenne OY – Kauppakatu 40, Lappeenranta"
         width="100%"
         height="420"
         style="border:0; display:block;"
@@ -130,22 +142,18 @@ import PageLayout from '../layouts/PageLayout.astro';
   }
 
   function initContactPage() {
-    // 1. Загрузка карты: сразу, если пользователь уже принял куки, или по кнопке "Näytä kartta"
     const consent = localStorage.getItem('cookieConsent');
     const loadMapBtn = document.getElementById('load-map-btn');
 
     if (consent === 'accepted') {
       renderGoogleMap();
     } else if (loadMapBtn) {
-      loadMapBtn.onclick = () => {
-        renderGoogleMap();
-      };
+      loadMapBtn.onclick = () => renderGoogleMap();
     }
 
-    // 2. Отправка формы без перезагрузки страницы
-    const form = document.getElementById('contact-form') as HTMLFormElement | null;
+    const form = document.getElementById('contact-form');
     const statusEl = document.getElementById('form-status');
-    const submitBtn = document.getElementById('submit-btn') as HTMLButtonElement | null;
+    const submitBtn = document.getElementById('submit-btn');
 
     if (!form || !statusEl || !submitBtn) return;
 
@@ -154,13 +162,11 @@ import PageLayout from '../layouts/PageLayout.astro';
       const formData = new FormData(form);
       const accessKey = formData.get('access_key');
 
-      // Если ключ Web3Forms ещё не вписан — открываем почтовый клиент как резервный вариант
       if (!accessKey || accessKey === 'YOUR_WEB3FORMS_ACCESS_KEY') {
         const name = encodeURIComponent(String(formData.get('name') || ''));
         const email = encodeURIComponent(String(formData.get('email') || ''));
         const phone = encodeURIComponent(String(formData.get('phone') || ''));
         const message = encodeURIComponent(String(formData.get('message') || ''));
-
         const body = `Nimi: ${name}%0ASähköposti: ${email}%0APuhelin: ${phone}%0A%0AViesti:%0A${message}`;
         window.location.href = `mailto:info@saimaanliikenne.fi?subject=Yhteydenotto%20sivustolta&body=${body}`;
         return;
@@ -171,22 +177,22 @@ import PageLayout from '../layouts/PageLayout.astro';
       statusEl.textContent = '';
 
       try {
-        const response = await fetch('https://web3forms.com', {
+        const response = await fetch('https://api.web3forms.com/submit', {
           method: 'POST',
           body: formData
         });
         const result = await response.json();
 
         if (result.success) {
-          statusEl.textContent = '✅ Kiitos! Viestisi on lähetetty. Otamme sinuun yhteyttä pian.';
-          statusEl.style.color = '#2a6b5f';
+          statusEl.textContent = 'Kiitos! Viestisi on lähetetty. Otamme sinuun yhteyttä pian.';
+          statusEl.className = 'form-status success';
           form.reset();
         } else {
           throw new Error(result.message || 'Virhe lähetyksessä');
         }
       } catch {
-        statusEl.textContent = '❌ Viestin lähetys epäonnistui. Voit lähettää sähköpostia suoraan osoitteeseen info@saimaanliikenne.fi.';
-        statusEl.style.color = '#b91c1c';
+        statusEl.textContent = 'Viestin lähetys epäonnistui. Voit lähettää sähköpostia suoraan: info@saimaanliikenne.fi';
+        statusEl.className = 'form-status error';
       } finally {
         submitBtn.disabled = false;
         submitBtn.textContent = 'Lähetä viesti';
@@ -199,23 +205,28 @@ import PageLayout from '../layouts/PageLayout.astro';
 </script>
 
 <style>
+  /* ===== Hero ===== */
   .hero {
-    height: 60vh;
-    min-height: 440px;
+    height: min(60vh, 520px);
+    min-height: 360px;
     background: url('/images/blog/placeholder-2.jpg') center/cover no-repeat;
     display: flex;
     align-items: center;
     justify-content: center;
-    color: white;
+    color: #E6E6FA;
     text-align: center;
     position: relative;
-    padding: 0 1.5rem;
+    padding: 0 1.25rem;
   }
 
   .hero-overlay {
     position: absolute;
     inset: 0;
-    background: linear-gradient(to bottom, rgba(0, 80, 90, 0.45), rgba(0, 50, 70, 0.8));
+    background: linear-gradient(
+      160deg,
+      rgba(0, 55, 70, 0.45) 0%,
+      rgba(0, 40, 65, 0.75) 100%
+    );
   }
 
   .hero-content {
@@ -223,70 +234,139 @@ import PageLayout from '../layouts/PageLayout.astro';
     z-index: 2;
   }
 
+  .hero-badge {
+    display: inline-block;
+    font-size: 0.82rem;
+    font-weight: 600;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: #7ef0e8;
+    margin-bottom: 0.9rem;
+    padding: 0.3rem 0.95rem;
+    border: 1px solid rgba(126, 240, 232, 0.45);
+    border-radius: 999px;
+    background: rgba(0, 80, 90, 0.25);
+  }
+
   .hero h1 {
-    font-size: clamp(2.6rem, 6vw, 4.4rem);
-    margin-bottom: 0.6rem;
-    text-shadow: 0 4px 20px rgba(0, 0, 0, 0.45);
+    font-size: clamp(2.6rem, 7vw, 4.5rem);
+    font-weight: 800;
+    margin: 0 0 0.5rem;
+    background: linear-gradient(135deg, #ffffff 0%, #E6E6FA 50%, #7ef0e8 100%);
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+    filter: drop-shadow(0 4px 20px rgba(0, 0, 0, 0.4));
   }
 
   .hero .lead {
-    font-size: 1.3rem;
+    font-size: clamp(1.1rem, 2.5vw, 1.35rem);
+    color: #E6E6FA;
     opacity: 0.95;
+    margin: 0;
   }
 
-  .contact-section {
-    padding: 5rem 0 6rem;
+  /* ===== Layout ===== */
+  .section {
+    padding: clamp(3.5rem, 6vw, 5.5rem) 0;
     background: #E6E6FA;
   }
 
   .container {
-    max-width: 1100px;
+    max-width: 960px;
     margin: 0 auto;
-    padding: 0 1.5rem;
+    padding: 0 clamp(1rem, 3vw, 1.5rem);
   }
 
-  .contact-box {
-    max-width: 1000px;
-    margin: 0 auto;
-    background: white;
-    padding: 4rem 3.5rem;
-    border-radius: 24px;
-    box-shadow: 0 15px 50px rgba(0, 0, 0, 0.08);
-  }
-
-  .contact-title {
+  .section-title {
     text-align: center;
-    font-size: 2.5rem;
-    margin-bottom: 3rem;
-    color: #1a2a2a;
+    font-size: clamp(1.75rem, 4vw, 2.3rem);
+    margin: 0 0 1rem;
+    font-weight: 800;
+    background: linear-gradient(120deg, #0d4f4f 0%, #00a8a0 50%, #1a6b6b 100%);
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+  }
+
+  /* ===== Contact box ===== */
+  .contact-box,
+  .map-box,
+  .form-box {
+    background: #fff;
+    border-radius: 24px;
+    padding: clamp(2rem, 4vw, 3rem) clamp(1.4rem, 3.5vw, 2.8rem);
+    box-shadow: 0 16px 42px rgba(40, 30, 80, 0.08);
+    margin-bottom: 2rem;
+  }
+
+  .form-box {
+    margin-bottom: 0;
+  }
+
+  .contact-intro,
+  .form-intro {
+    text-align: center;
+    font-size: 1.05rem;
+    line-height: 1.65;
+    color: #555;
+    margin: 0 0 2rem;
+    max-width: 560px;
+    margin-left: auto;
+    margin-right: auto;
   }
 
   .contact-grid {
     display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
-    gap: 2.2rem;
-    margin-bottom: 3.5rem;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 1.5rem;
   }
 
   .contact-item {
     display: flex;
-    gap: 1.1rem;
+    gap: 1rem;
     align-items: flex-start;
+    background: linear-gradient(165deg, #f0fbfb 0%, #e8f6f5 100%);
+    padding: 1.35rem 1.25rem;
+    border-radius: 18px;
+    border: 1px solid rgba(72, 180, 175, 0.25);
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
   }
 
-  .icon {
-    font-size: 2rem;
+  .contact-item:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 12px 28px rgba(0, 100, 95, 0.1);
+  }
+
+  .contact-icon {
+    font-size: 1.6rem;
     flex-shrink: 0;
+    width: 44px;
+    height: 44px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: rgba(255, 255, 255, 0.7);
+    border-radius: 12px;
   }
 
   .contact-item h3 {
-    color: #2a6b5f;
-    margin-bottom: 0.5rem;
+    color: #0a6b66;
+    margin: 0 0 0.4rem;
+    font-size: 1.05rem;
+  }
+
+  .contact-item p {
+    margin: 0;
+    font-size: 0.95rem;
+    line-height: 1.55;
+    color: #3d5c5a;
   }
 
   .contact-item a {
-    color: #1a2a2a;
+    color: #0a6b66;
     text-decoration: none;
+    font-weight: 500;
   }
 
   .contact-item a:hover {
@@ -294,23 +374,12 @@ import PageLayout from '../layouts/PageLayout.astro';
     text-decoration: underline;
   }
 
-  /* Карта */
-  .map-section {
-    margin: 3.5rem 0;
-  }
-
-  .map-title {
-    text-align: center;
-    margin-bottom: 1.5rem;
-    color: #2a6b5f;
-    font-size: 1.8rem;
-  }
-
+  /* ===== Map ===== */
   .map-container {
-    border-radius: 20px;
+    border-radius: 18px;
     overflow: hidden;
-    box-shadow: 0 12px 35px rgba(0, 0, 0, 0.1);
-    background: #f4f8f8;
+    background: #f0f9f9;
+    border: 1px solid rgba(72, 180, 175, 0.2);
   }
 
   .map-placeholder {
@@ -322,45 +391,163 @@ import PageLayout from '../layouts/PageLayout.astro';
     justify-content: center;
     text-align: center;
     gap: 1.2rem;
-    color: #1a2a2a;
+    color: #3d5c5a;
+  }
+
+  .map-placeholder p {
+    margin: 0;
+    max-width: 320px;
+    font-size: 0.98rem;
+    line-height: 1.55;
   }
 
   .btn-map {
-    background: #2a6b5f;
-    color: white;
-    border: none;
-    padding: 0.8rem 1.8rem;
-    border-radius: 50px;
-    font-size: 1rem;
+    background: transparent;
+    color: #0a6b66;
+    border: 1.5px solid rgba(48, 180, 175, 0.55);
+    padding: 0.75rem 1.8rem;
+    border-radius: 999px;
+    font-size: 0.98rem;
     font-weight: 600;
     cursor: pointer;
     transition: all 0.3s ease;
+    backdrop-filter: blur(6px);
   }
 
   .btn-map:hover {
-    background: #1e3a5f;
+    background: rgba(48, 213, 200, 0.2);
+    border-color: rgba(30, 160, 150, 0.7);
     transform: translateY(-2px);
   }
 
-  /* Форма */
-  .contact-form {
-    margin-top: 3rem;
-    padding-top: 3rem;
-    border-top: 1px solid #e2e8f0;
-  }
-
-  .contact-form h3 {
-    text-align: center;
-    margin-bottom: 2rem;
-    color: #2a6b5f;
-    font-size: 1.8rem;
-  }
-
+  /* ===== Form ===== */
   form {
     display: flex;
     flex-direction: column;
-    gap: 1.2rem;
+    gap: 1rem;
+    max-width: 560px;
+    margin: 0 auto;
   }
 
-  input, textarea {
-    padding: 1rem 1.2rem;
+  .form-row {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 1rem;
+  }
+
+  .botcheck {
+    display: none !important;
+  }
+
+  input,
+  textarea {
+    width: 100%;
+    padding: 0.95rem 1.15rem;
+    border: 1.5px solid rgba(72, 180, 175, 0.3);
+    border-radius: 14px;
+    font-size: 1rem;
+    font-family: inherit;
+    background: #f8fcfc;
+    color: #1a2a2a;
+    transition: border-color 0.25s, box-shadow 0.25s;
+    box-sizing: border-box;
+  }
+
+  input:focus,
+  textarea:focus {
+    outline: none;
+    border-color: #30d5c8;
+    box-shadow: 0 0 0 3px rgba(48, 213, 200, 0.2);
+    background: #fff;
+  }
+
+  textarea {
+    resize: vertical;
+    min-height: 140px;
+  }
+
+  .consent {
+    margin: 0.25rem 0 0.5rem;
+  }
+
+  .consent label {
+    display: flex;
+    gap: 0.65rem;
+    align-items: flex-start;
+    font-size: 0.9rem;
+    line-height: 1.5;
+    color: #555;
+    cursor: pointer;
+  }
+
+  .consent input[type="checkbox"] {
+    width: auto;
+    margin-top: 0.2rem;
+    accent-color: #00b7b7;
+  }
+
+  .consent a {
+    color: #0a6b66;
+    text-decoration: underline;
+  }
+
+  .btn-primary {
+    background: linear-gradient(145deg, #30d5c8, #0a8a82);
+    color: #fff;
+    border: none;
+    padding: 1rem 2rem;
+    border-radius: 999px;
+    font-size: 1.05rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    box-shadow: 0 6px 20px rgba(0, 140, 130, 0.3);
+  }
+
+  .btn-primary:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 10px 28px rgba(0, 140, 130, 0.4);
+  }
+
+  .btn-primary:disabled {
+    opacity: 0.7;
+    cursor: not-allowed;
+    transform: none;
+  }
+
+  .form-status {
+    text-align: center;
+    font-size: 0.95rem;
+    margin: 0.5rem 0 0;
+    min-height: 1.4em;
+  }
+
+  .form-status.success {
+    color: #0a6b66;
+  }
+
+  .form-status.error {
+    color: #b91c1c;
+  }
+
+  /* ===== Responsive ===== */
+  @media (max-width: 700px) {
+    .contact-grid {
+      grid-template-columns: 1fr;
+    }
+
+    .form-row {
+      grid-template-columns: 1fr;
+    }
+  }
+
+  @media (max-width: 480px) {
+    .hero {
+      min-height: 300px;
+    }
+
+    .hero-badge {
+      font-size: 0.75rem;
+    }
+  }
+</style>
