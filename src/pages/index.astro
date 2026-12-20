@@ -1,5 +1,5 @@
 ---
-import PageLayout from '../layouts/PageLayout.astro'; 
+import PageLayout from '../layouts/PageLayout.astro';
 ---
 
 <PageLayout 
@@ -113,9 +113,9 @@ import PageLayout from '../layouts/PageLayout.astro';
         <img src="/images/blog/karelia.jpg" alt="Etelä-Karjalan järvimaisema" loading="lazy" />
         <img src="/images/blog/karhu.jpg" alt="Karjalan luonto ja patsas" loading="lazy" />
         <img src="/images/blog/hk_linna.jpg" alt="Lappeenrannan linnoitus" loading="lazy" />
-        <img src="/images/blog/perhonen.jpg" alt="Suomen luonto ja perhonen" loading="lazy" />
-        <img src="/images/blog/lehti.jpg" alt="Syksyinen luonto Saimaalla" loading="lazy" />
-        <img src="/images/blog/talvi_finland.jpg" alt="Talvinen maisema Suomessa" loading="lazy" />
+        <img src="/images/blog/perhonen.jpg" alt="Lappeenrannan linnoitus" loading="lazy" />
+        <img src="/images/blog/lehti.jpg" alt="Lappeenrannan linnoitus" loading="lazy" />
+        <img src="/images/blog/talvi_finland.jpg" alt="Lappeenrannan linnoitus" loading="lazy" />
       </div>
     </div>
   </section>
@@ -123,10 +123,7 @@ import PageLayout from '../layouts/PageLayout.astro';
   <!-- Video -->
   <section class="section video-section">
     <div class="container">
-      <h2 class="section-title video-title">Video: Saimaa kutsuu</h2>
-      <p class="video-subtitle">
-        🎧 Laita äänet päälle ja nauti Saimaan rauhasta sekä satakielen laulusta.
-      </p>
+      <h2 class="section-title">Video: Saimaa kutsuu</h2>
       <div class="video-wrapper">
         <iframe 
           src="https://www.youtube.com/embed/BrICrbkQVXU" 
@@ -135,9 +132,6 @@ import PageLayout from '../layouts/PageLayout.astro';
           allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" 
           allowfullscreen>
         </iframe>
-      </div>
-      <div class="video-cta">
-        <a href="/contact" class="cta-button">Ota yhteyttä →</a>
       </div>
     </div>
   </section>
@@ -330,19 +324,6 @@ import PageLayout from '../layouts/PageLayout.astro';
   }
 
   /* Видео */
-  .video-title {
-    margin-bottom: 1rem;
-  }
-
-  .video-subtitle {
-    text-align: center;
-    font-size: 1.2rem;
-    color: #444;
-    max-width: 700px;
-    margin: 0 auto 2.5rem;
-    line-height: 1.6;
-  }
-
   .video-wrapper {
     position: relative;
     padding-bottom: 56.25%;
@@ -361,16 +342,42 @@ import PageLayout from '../layouts/PageLayout.astro';
     border: 0;
   }
 
-  .video-cta {
-    text-align: center;
-    margin-top: 2.5rem;
+  /* Адаптивность */
+  @media (max-width: 900px) {
+    .block-card {
+      grid-template-columns: 1fr;
+    }
+
+    .block-image {
+      min-height: 240px;
+      max-height: 280px;
+    }
+
+    .gallery-grid {
+      grid-template-columns: repeat(2, 1fr);
+    }
   }
 
-  .cta-button {
-    display: inline-block;
-    background-color: #00b7b7;
-    color: #ffffff;
-    font-size: 1.15rem;
-    font-weight: 600;
-    padding: 1rem 2.4rem;
-    border-radius: 50px;
+  @media (max-width: 600px) {
+    .section {
+      padding: 3.5rem 0;
+    }
+
+    .section-title {
+      font-size: 2rem;
+      margin-bottom: 2rem;
+    }
+
+    .block-content {
+      padding: 1.8rem 1.5rem;
+    }
+
+    .gallery-grid {
+      grid-template-columns: 1fr;
+    }
+
+    .gallery-grid img {
+      height: 230px;
+    }
+  }
+</style>
