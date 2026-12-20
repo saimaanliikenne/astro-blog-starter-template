@@ -6,8 +6,9 @@ import PageLayout from '../layouts/PageLayout.astro';
   title="Matkatoimisto Saimaan Liikenne OY" 
   description="Unohtumattomat lomat Saimaalla – Imatra, Lappeenranta ja Etelä-Karjala">
   
-  <!-- Hero -->
-  <div class="hero">
+  <!-- Hero с параллаксом -->
+  <div class="hero" id="hero">
+    <div class="hero-bg" id="hero-bg"></div>
     <div class="hero-overlay"></div>
     <div class="hero-content">
       <p class="hero-badge">Etelä-Karjala kutsuu</p>
@@ -19,7 +20,7 @@ import PageLayout from '../layouts/PageLayout.astro';
   <!-- Intro -->
   <section class="section intro-section">
     <div class="container">
-      <div class="intro-box">
+      <div class="intro-box reveal">
         <h2 class="section-title">Etelä-Karjalan aarteet</h2>
         <p>
           Saimaan rannat, historialliset kaupungit ja koskematon luonto muodostavat ainutlaatuisen kokonaisuuden. 
@@ -30,24 +31,24 @@ import PageLayout from '../layouts/PageLayout.astro';
     </div>
   </section>
 
-  <!-- Miksi Saimaa – новый блок -->
+  <!-- Miksi Saimaa -->
   <section class="section why-section">
     <div class="container">
-      <h2 class="section-title">Miksi juuri Saimaa?</h2>
+      <h2 class="section-title reveal">Miksi juuri Saimaa?</h2>
       <div class="why-grid">
-        <div class="why-card">
+        <div class="why-card reveal delay-1">
           <span class="drop-label">Luonto</span>
           <p>Suomen suurin järvi, kansallispuistot ja hiljaiset retkeilyreitit aivan lähellä.</p>
         </div>
-        <div class="why-card">
+        <div class="why-card reveal delay-2">
           <span class="drop-label">Historia</span>
           <p>Linnoitukset, koskinäytökset ja kulttuuri, joka ulottuu vuosisatojen taakse.</p>
         </div>
-        <div class="why-card">
+        <div class="why-card reveal delay-3">
           <span class="drop-label">Rentoutuminen</span>
           <p>Kylpylät, satamakahvilat ja auringonlaskut – aika hidastuu Saimaan äärellä.</p>
         </div>
-        <div class="why-card">
+        <div class="why-card reveal delay-4">
           <span class="drop-label">Helppo saapua</span>
           <p>Lappeenranta, Imatra ja retkeilykohteet – kaikki lyhyen matkan päässä toisistaan.</p>
         </div>
@@ -55,12 +56,12 @@ import PageLayout from '../layouts/PageLayout.astro';
     </div>
   </section>
 
-  <!-- Блоки направлений -->
+  <!-- Блоки -->
   <section class="section blocks-section">
     <div class="container">
       <div class="blocks-list">
 
-        <a href="/lappeenranta" class="block-card">
+        <a href="/lappeenranta" class="block-card reveal">
           <div class="block-image">
             <img src="/images/blog/lappeenranta.jpg" alt="Lappeenranta" loading="lazy" />
           </div>
@@ -75,7 +76,7 @@ import PageLayout from '../layouts/PageLayout.astro';
           </div>
         </a>
 
-        <a href="/imatra" class="block-card">
+        <a href="/imatra" class="block-card reveal">
           <div class="block-image">
             <img src="/images/blog/imatrankoski.jpg" alt="Imatra" loading="lazy" />
           </div>
@@ -90,7 +91,7 @@ import PageLayout from '../layouts/PageLayout.astro';
           </div>
         </a>
 
-        <a href="/puistot" class="block-card">
+        <a href="/puistot" class="block-card reveal">
           <div class="block-image">
             <img src="/images/blog/ranta.jpg" alt="Kansallispuistot & Retkeily" loading="lazy" />
           </div>
@@ -105,7 +106,7 @@ import PageLayout from '../layouts/PageLayout.astro';
           </div>
         </a>
 
-        <a href="https://www.jarvisydan.com/" target="_blank" rel="noopener noreferrer" class="block-card">
+        <a href="https://www.jarvisydan.com/" target="_blank" rel="noopener noreferrer" class="block-card reveal">
           <div class="block-image">
             <img src="/images/blog/Linnansaari.jpg" alt="Nature Hotel & Spa Resort Järvisydän" loading="lazy" />
           </div>
@@ -127,17 +128,17 @@ import PageLayout from '../layouts/PageLayout.astro';
   <!-- Gallery -->
   <section class="section gallery-section">
     <div class="container">
-      <h2 class="section-title">Galleria – Etelä-Karjala kauneimmillaan</h2>
+      <h2 class="section-title reveal">Galleria – Etelä-Karjala kauneimmillaan</h2>
       <div class="gallery-grid">
-        <img src="/images/blog/church.jpg" alt="Kirkko Saimaan rannalla" loading="lazy" />
-        <img src="/images/blog/imatrasammer.jpg" alt="Kesäinen Imatra ja Vuoksi" loading="lazy" />
-        <img src="/images/blog/castle.jpg" alt="Imatran Valtionhotelli" loading="lazy" />
-        <img src="/images/blog/karelia.jpg" alt="Etelä-Karjalan järvimaisema" loading="lazy" />
-        <img src="/images/blog/karhu.jpg" alt="Karhupatsas Karjalassa" loading="lazy" />
-        <img src="/images/blog/hk_linna.jpg" alt="Lappeenrannan Hiekkalinna" loading="lazy" />
-        <img src="/images/blog/perhonen.jpg" alt="Perhonen luonnossa" loading="lazy" />
-        <img src="/images/blog/lehti.jpg" alt="Syksyn lehti" loading="lazy" />
-        <img src="/images/blog/talvi_finland.jpg" alt="Talvinen maisema Suomessa" loading="lazy" />
+        <img src="/images/blog/church.jpg" alt="Kirkko Saimaan rannalla" loading="lazy" class="reveal delay-1" />
+        <img src="/images/blog/imatrasammer.jpg" alt="Kesäinen Imatra ja Vuoksi" loading="lazy" class="reveal delay-2" />
+        <img src="/images/blog/castle.jpg" alt="Imatran Valtionhotelli" loading="lazy" class="reveal delay-3" />
+        <img src="/images/blog/karelia.jpg" alt="Etelä-Karjalan järvimaisema" loading="lazy" class="reveal delay-1" />
+        <img src="/images/blog/karhu.jpg" alt="Karhupatsas Karjalassa" loading="lazy" class="reveal delay-2" />
+        <img src="/images/blog/hk_linna.jpg" alt="Lappeenrannan Hiekkalinna" loading="lazy" class="reveal delay-3" />
+        <img src="/images/blog/perhonen.jpg" alt="Perhonen luonnossa" loading="lazy" class="reveal delay-1" />
+        <img src="/images/blog/lehti.jpg" alt="Syksyn lehti" loading="lazy" class="reveal delay-2" />
+        <img src="/images/blog/talvi_finland.jpg" alt="Talvinen maisema Suomessa" loading="lazy" class="reveal delay-3" />
       </div>
     </div>
   </section>
@@ -145,8 +146,8 @@ import PageLayout from '../layouts/PageLayout.astro';
   <!-- Video -->
   <section class="section video-section">
     <div class="container">
-      <h2 class="section-title">Video: Saimaa kutsuu</h2>
-      <div class="video-wrapper">
+      <h2 class="section-title reveal">Video: Saimaa kutsuu</h2>
+      <div class="video-wrapper reveal">
         <iframe 
           src="https://www.youtube.com/embed/BrICrbkQVXU" 
           title="Saimaa - Etelä-Karjala" 
@@ -155,7 +156,7 @@ import PageLayout from '../layouts/PageLayout.astro';
           allowfullscreen>
         </iframe>
       </div>
-      <p class="video-hint">
+      <p class="video-hint reveal">
         Laita äänet päälle ja nauti Saimaan rauhasta sekä satakielen laulusta.
       </p>
     </div>
@@ -164,7 +165,7 @@ import PageLayout from '../layouts/PageLayout.astro';
   <!-- CTA -->
   <section class="section cta-section">
     <div class="container">
-      <div class="cta-box">
+      <div class="cta-box reveal">
         <h2 class="section-title">Suunnitellaan matkasi yhdessä</h2>
         <p>
           Kerro toiveesi – autamme löytämään majoituksen, kohteet ja elämykset 
@@ -177,22 +178,120 @@ import PageLayout from '../layouts/PageLayout.astro';
 
 </PageLayout>
 
+<script>
+  function initReveal() {
+    const elements = document.querySelectorAll('.reveal');
+    if (!elements.length) return;
+
+    const observer = new IntersectionObserver(
+      (entries) => {
+        entries.forEach((entry) => {
+          if (entry.isIntersecting) {
+            entry.target.classList.add('is-visible');
+            observer.unobserve(entry.target);
+          }
+        });
+      },
+      { threshold: 0.12, rootMargin: '0px 0px -40px 0px' }
+    );
+
+    elements.forEach((el) => observer.observe(el));
+  }
+
+  function initParallax() {
+    const heroBg = document.getElementById('hero-bg');
+    const hero = document.getElementById('hero');
+    if (!heroBg || !hero) return;
+
+    const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    if (reduceMotion) return;
+
+    let ticking = false;
+
+    const update = () => {
+      const scrollY = window.scrollY;
+      const heroHeight = hero.offsetHeight;
+
+      if (scrollY <= heroHeight) {
+        // Фон движется медленнее (0.4 = сила параллакса)
+        heroBg.style.transform = `translate3d(0, ${scrollY * 0.4}px, 0)`;
+      }
+
+      ticking = false;
+    };
+
+    window.addEventListener(
+      'scroll',
+      () => {
+        if (!ticking) {
+          requestAnimationFrame(update);
+          ticking = true;
+        }
+      },
+      { passive: true }
+    );
+
+    update();
+  }
+
+  function initPage() {
+    initReveal();
+    initParallax();
+  }
+
+  initPage();
+  document.addEventListener('astro:page-load', initPage);
+</script>
+
 <style>
   :global(body) {
     background-color: #E6E6FA !important;
   }
 
-  /* ===== Hero ===== */
+  /* ===== Scroll reveal ===== */
+  .reveal {
+    opacity: 0;
+    transform: translateY(28px);
+    transition: opacity 0.7s ease, transform 0.7s ease;
+  }
+
+  .reveal.is-visible {
+    opacity: 1;
+    transform: translateY(0);
+  }
+
+  .delay-1 { transition-delay: 0.08s; }
+  .delay-2 { transition-delay: 0.16s; }
+  .delay-3 { transition-delay: 0.24s; }
+  .delay-4 { transition-delay: 0.32s; }
+
+  @media (prefers-reduced-motion: reduce) {
+    .reveal {
+      opacity: 1;
+      transform: none;
+      transition: none;
+    }
+  }
+
+  /* ===== Hero + parallax ===== */
   .hero {
     height: min(100vh, 900px);
     min-height: 520px;
-    background: url('/images/hero/finland-hero.jpg') center/cover no-repeat;
     display: flex;
     align-items: center;
     justify-content: center;
     color: #E6E6FA;
     text-align: center;
     position: relative;
+    overflow: hidden;
+  }
+
+  .hero-bg {
+    position: absolute;
+    inset: -20% 0;
+    background: url('/images/hero/finland-hero.jpg') center/cover no-repeat;
+    will-change: transform;
+    z-index: 0;
   }
 
   .hero-overlay {
@@ -204,6 +303,7 @@ import PageLayout from '../layouts/PageLayout.astro';
       rgba(0, 40, 65, 0.72) 55%,
       rgba(15, 30, 50, 0.85) 100%
     );
+    z-index: 1;
   }
 
   .hero-content {
@@ -292,7 +392,7 @@ import PageLayout from '../layouts/PageLayout.astro';
     margin: 0;
   }
 
-  /* ===== Why Saimaa ===== */
+  /* ===== Why ===== */
   .why-grid {
     display: grid;
     grid-template-columns: repeat(4, 1fr);
@@ -322,7 +422,6 @@ import PageLayout from '../layouts/PageLayout.astro';
     margin: 0.7rem 0 0;
   }
 
-  /* ===== Drop labels ===== */
   .drop-label {
     display: inline-block;
     font-size: 0.82rem;
@@ -422,7 +521,7 @@ import PageLayout from '../layouts/PageLayout.astro';
     object-fit: cover;
     border-radius: 18px;
     box-shadow: 0 8px 25px rgba(0, 0, 0, 0.1);
-    transition: transform 0.35s ease, box-shadow 0.35s ease;
+    transition: transform 0.35s ease, box-shadow 0.35s ease, opacity 0.7s ease;
   }
 
   .gallery-grid img:hover {
